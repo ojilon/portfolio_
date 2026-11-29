@@ -7,6 +7,7 @@ import Gallery from "@/components/Gallery.astro";
 import { projects, stageLabels } from "@/data/projects";
 import BuildLog from "@/components/BuildLog.astro";
 import { site } from "@/data/site";
+import { absUrl } from "@/utils/site";
 import { formatDate } from "@/utils/date";
 import { fitDescription } from "@/utils/seo";
 import Eyebrow from "@/components/Eyebrow.astro";
@@ -19,7 +20,6 @@ const { project } = Astro.props;
 const stageLabel = (stageLabels[project.stage] ?? "Project").toUpperCase();
 const title = `${project.name} | Ojilong Yusuf`;
 const desc = fitDescription(`${project.name} — ${project.summary} Explore the project details, release links and source code by Ojilong Yusuf, a software builder in Uganda.`);
-const siteUrl = process.env.SITE_URL ?? "https://example.com";
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
@@ -27,7 +27,7 @@ const jsonLd = JSON.stringify({
   description: project.summary,
   author: { "@type": "Person", name: site.name },
   codeRepository: project.repoUrl,
-  url: new URL(`/projects/${project.slug}/`, siteUrl).toString(),
+  url: absUrl(`/projects/${project.slug}/`),
 });
 const galleryItems = project.gallery ?? [];
 const projectLinks = [

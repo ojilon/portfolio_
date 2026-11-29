@@ -15,10 +15,10 @@ const updatedValues = rawNotes.map((entry) => entry.data.updated).filter(Boolean
 const updateTimes = updatedValues.map((date) => date instanceof Date ? date.getTime() : new Date(`${String(date)}T00:00:00`).getTime()).filter(Number.isFinite);
 const updated = updateTimes.length ? new Date(Math.max(...updateTimes)) : null;
 const topics = [...new Set(notes.map((note) => note.data.topic))].sort();
-const desc = "Revision notes, blog posts from the teaching journey and ideas for practical education technology by Ojilong Yusuf, a biology and chemistry teacher trainee in Uganda.";
+const desc = "Biology and chemistry revision notes, teaching-practice writing and ideas for practical education technology — by Ojilong Yusuf, a teacher trainee in Uganda.";
 const subjects = ["All subjects", "Biology", "Chemistry"];
 ---
-<BaseLayout title="Teaching | Ojilong Yusuf" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
+<BaseLayout title="Teaching biology & chemistry in Uganda | Ojilong Yusuf" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
   <section class="teaching section">
     <div class="container">
       <div class="teaching__head">

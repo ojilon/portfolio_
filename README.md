@@ -32,6 +32,7 @@ README.md             this guide
 design/               reference screenshots
 docs/content-pipeline.md   the inbox/directive pipeline (read this to update content)
 docs/architecture.md  layout, route map, content model, component rules
+docs/seo.md            SEO playbook: domain, Search Console, sitemap, keywords
 tools/ingest.mjs      dependency-free transitional implementation of the pipeline
 inbox/                drop content files here; see inbox/README.md
 astro.config.mjs      site URL, sitemap and static output
@@ -107,7 +108,7 @@ Create `src/content/blog/<slug>.md` with `title`, `date`, `excerpt`, `tags` and 
 
 ## Deploy
 
-The site is a static-assets Cloudflare Worker (`wrangler.jsonc`): Cloudflare runs `pnpm run build` (→ `dist/`), then `npx wrangler preview` from the dashboard. Wrangler ≥ 4 requires a `previews` block for that command — `wrangler.jsonc` ships an empty one, which is all it needs. Set the `SITE_URL` environment variable for canonical URLs, Open Graph links, and the sitemap; the development fallback is `https://example.com`.
+The site is a static-assets Cloudflare Worker (`wrangler.jsonc`): Cloudflare runs `pnpm run build` (→ `dist/`), then `npx wrangler preview` from the dashboard. Wrangler ≥ 4 requires a `previews` block for that command — `wrangler.jsonc` ships an empty one, which is all it needs. The production fallback lives in `astro.config.mjs` (`https://meetojilongyusuf.yusuf-ojilong.workers.dev`); set `SITE_URL` in the Cloudflare build environment to override it (required when a custom domain is attached). Canonicals, `robots.txt`, the sitemap and all structured data derive from one place — see `docs/seo.md` for the full SEO playbook (custom domain, Search Console, Crawler Hints, keyword strategy).
 
 If the intent is production deploys instead of branch previews, the dashboard deploy command should be `npx wrangler deploy` — either way, `wrangler.jsonc` as-is satisfies the build.
 

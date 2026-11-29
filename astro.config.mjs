@@ -39,9 +39,6 @@ export default defineConfig({
         const pathname = new URL(page).pathname.replace(/\/+$/, "") || "/";
         return !draftRoutes.has(pathname);
       },
-      customPages: [
-              "https://meetojilongyusuf.yusuf-ojilong.workers.dev",
-            ],
     }),
   ],
   output: "static",

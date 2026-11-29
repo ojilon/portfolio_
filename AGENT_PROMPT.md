@@ -257,6 +257,9 @@ In `BaseLayout.astro`, from props with sensible defaults:
 
 ## Update log
 
+### 2026-11-29 (SEO pass)
+Fixed the canonical-host split (pages fell back to example.com while the sitemap used the workers.dev host) via shared `src/utils/site.ts`; robots.txt is now a generated endpoint with an absolute sitemap URL; duplicate root entry removed from the sitemap; keyword-enriched titles/descriptions (biology, chemistry, education technology, Uganda); `og:type=article` + article timestamps + `Article`/`SoftwareSourceCode`/`Person`+`WebSite` JSON-LD; `twitter:site`, `og:site_name`, `en_UG` locale; drafts keep noindex (required). Full playbook incl. custom domain/Search Console/Crawler Hints steps: `docs/seo.md`.
+
 ### 2026-11-29 (first resource + first blog draft, step 5)
 `/resources` is live with its first real download: "The mole concept — revision sheet" (source `src/assets/sheets/mole-concept-sheet.html`, rendered via headless Chromium print-to-PDF, routed to the site through the pipeline itself as a real end-to-end run). First blog post drafted ("Making an abstract idea visible", honest working-note; stays draft/"Coming soon" until the owner reviews at /blog/making-abstract-idea-visible/ then flips @draft: false or asks). WayerPC has no release link until a proper v0.3.0 release is cut; /blog is the "teaching journey" main section.
 
