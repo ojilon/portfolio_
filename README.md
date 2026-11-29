@@ -107,7 +107,9 @@ Create `src/content/blog/<slug>.md` with `title`, `date`, `excerpt`, `tags` and 
 
 ## Deploy
 
-Run `pnpm build` and publish `dist/` to any static host. Set the `SITE_URL` environment variable for canonical URLs, Open Graph links, and the sitemap; the development fallback is `https://example.com`.
+The site is a static-assets Cloudflare Worker (`wrangler.jsonc`): Cloudflare runs `pnpm run build` (→ `dist/`), then `npx wrangler preview` from the dashboard. Wrangler ≥ 4 requires a `previews` block for that command — `wrangler.jsonc` ships an empty one, which is all it needs. Set the `SITE_URL` environment variable for canonical URLs, Open Graph links, and the sitemap; the development fallback is `https://example.com`.
+
+If the intent is production deploys instead of branch previews, the dashboard deploy command should be `npx wrangler deploy` — either way, `wrangler.jsonc` as-is satisfies the build.
 
 ## Content status
 

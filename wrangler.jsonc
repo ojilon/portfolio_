@@ -1,6 +1,12 @@
-   {
-     // wrangler.jsonc
-     "name": "meetojilongyusuf",
-     "compatibility_date": "2026-11-01",
-     "assets": { "directory": "./dist" }
-   }
+{
+  // wrangler.jsonc
+  // Static-assets Worker for the portfolio.
+  // Deploy flow: Cloudflare builds `pnpm run build` → dist/, then runs
+  // `npx wrangler preview` (set in the Cloudflare dashboard). Wrangler >= 4
+  // requires a `previews` block for that command — an empty one is correct;
+  // assets/compat setting stay at the top level.
+  "name": "meetojilongyusuf",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" },
+  "previews": {}
+}
