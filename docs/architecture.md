@@ -87,4 +87,4 @@ The planned Go backend honours the same contract.
 
 - No client-side framework: interactivity is two tiny scripts (`scripts/theme.ts`, `scripts/notes-filter.ts`).
 - No CMS: the repo is the database; review happens in `git diff`.
-- No server runtime: output is fully static (`astro build`), trivially hostable on Cloudflare Pages/GitHub Pages.
+- No server runtime: output is fully static (`astro build`, deployed as Cloudflare Workers static assets via `wrangler.jsonc`).

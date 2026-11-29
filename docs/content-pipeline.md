@@ -187,8 +187,9 @@ will do, reading the same files and honouring the same directives:
 Go does not change the contract; it changes where the work runs. This shape was
 chosen because:
 
-- Cloudflare Pages (the current host) builds **static** sites; it cannot run a
-  Go server process inside the Pages project. A Go backend would ship as a
+- Cloudflare Workers static assets (the current host, per
+  `wrangler.jsonc`) serves prebuilt files only; it cannot run a Go server process
+  for the site. A Go backend would ship as a
   separate Worker/VM/container service, or as a GitHub Action.
 - Keeping repo-as-store means the "backend" is optional infrastructure, not a
   hard dependency for publishing.
