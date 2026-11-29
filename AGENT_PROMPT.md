@@ -257,5 +257,8 @@ In `BaseLayout.astro`, from props with sensible defaults:
 
 ## Update log
 
+### 2026-11-29 (architecture split, step 4)
+Shared `Eyebrow.astro` (replaces the hand-rolled eyebrow markup everywhere), shared `.prose` rules in global.css for rendered markdown (blog/notes/build logs), and `BuildLog.astro` extracted from the project detail page (self-fetching, renders nothing when empty). Pages stay thin; see `docs/architecture.md`. Net −50 lines with the same rendered output.
+
 ### 2026-11-29 (content pipeline, step 3)
 `inbox/` + `pnpm ingest` now route plain markdown/text files into the site's collections via `@target`/`@to` directives (append/replace/replace-section), stamping `@date` as the visible updated/created date. Foreign blocks are quarantined to `inbox/foreign/` (git-ignored) with the reason prepended; invalid input aborts the run with zero writes. Blog is top-level `/blog` (renamed from `/teaching/journal`); `/teaching/journal/*` redirects. Build logs render on project pages (`src/content/project-notes/`); `/resources` serves downloads from `public/assets/downloads/` with listings in `src/content/resources/`. Full contract in `docs/content-pipeline.md`; the planned Go backend reads the same contract. Transitional CLI is `tools/ingest.mjs` (no dependencies).

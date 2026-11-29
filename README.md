@@ -31,6 +31,7 @@ AGENT_PROMPT.md       build brief and visual reference
 README.md             this guide
 design/               reference screenshots
 docs/content-pipeline.md   the inbox/directive pipeline (read this to update content)
+docs/architecture.md  layout, route map, content model, component rules
 tools/ingest.mjs      dependency-free transitional implementation of the pipeline
 inbox/                drop content files here; see inbox/README.md
 astro.config.mjs      site URL, sitemap and static output

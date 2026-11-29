@@ -4,6 +4,7 @@ import TagChip from "@/components/TagChip.astro";
 import { getCollection, type CollectionEntry, render } from "astro:content";
 import { formatDate } from "@/utils/date";
 import { fitDescription } from "@/utils/seo";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -35,10 +36,7 @@ const updated = data.updated && data.updated.getTime() !== data.date.getTime() ?
     <div class="container">
       <article class="entry">
         <header class="entry__head">
-          <p class="entry__eyebrow eyebrow">
-            <span class="accent-dot" aria-hidden="true"></span>
-            Blog
-          </p>
+          <Eyebrow class="entry__eyebrow" text="Blog" />
           <h1 class="entry__title">{title}</h1>
           <div class="entry__meta">
             <span class="entry__date">
@@ -57,7 +55,7 @@ const updated = data.updated && data.updated.getTime() !== data.date.getTime() ?
             )}
           </div>
         </header>
-        <div class="entry__body">
+        <div class="prose">
           <Content />
         </div>
       </article>
@@ -115,20 +113,6 @@ const updated = data.updated && data.updated.getTime() !== data.date.getTime() ?
     text-transform: uppercase;
   }
   .entry__draft .accent-dot { width: 6px; height: 6px; background: var(--accent); }
-  .entry__body {
-    max-width: 68ch;
-    font-size: var(--text-lg);
-    line-height: var(--leading-body);
-    color: var(--text);
-  }
-  .entry__body :global(h2), .entry__body :global(h3) { margin: 26px 0 10px; letter-spacing: -0.02em; }
-  .entry__body :global(p) { margin: 0 0 16px 0; }
-  .entry__body :global(ul), .entry__body :global(ol) { margin: 0 0 16px 18px; list-style: revert; }
-  .entry__body :global(li) { margin-bottom: 6px; }
-  .entry__body :global(a) { color: var(--primary); border-bottom: 1px solid var(--border-strong); }
-  .entry__body :global(a:hover) { color: var(--accent-text); border-bottom-color: var(--accent); }
-  .entry__body :global(code) { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 5px; border-radius: var(--radius-sharp); background: var(--surface-2); }
-  .entry__body :global(img) { margin: 18px 0; border: 1px solid var(--border-strong); border-radius: var(--radius-sharp); }
   .entry__back {
     display: inline-flex;
     align-items: center;

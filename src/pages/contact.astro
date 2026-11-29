@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site } from "@/data/site";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const desc = "Contact Ojilong Yusuf, a biology and chemistry teacher trainee and software builder in Uganda, about education technology, teaching resources or software projects.";
 const title = "Contact | Ojilong Yusuf";
@@ -9,7 +10,7 @@ const title = "Contact | Ojilong Yusuf";
   <section class="contact section">
     <div class="container">
       <div class="contact__head">
-        <p class="contact__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Contact</p>
+        <Eyebrow class="contact__eyebrow" text="Contact" />
         <h1 class="contact__title">Let’s talk.</h1>
         <p class="contact__desc">I’m open to collaboration on education technology, teaching resources and software projects. Reach me by email, GitHub or X.</p>
       </div>

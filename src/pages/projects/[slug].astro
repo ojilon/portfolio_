@@ -5,10 +5,11 @@ import StatusBadge from "@/components/StatusBadge.astro";
 import TagChip from "@/components/TagChip.astro";
 import Gallery from "@/components/Gallery.astro";
 import { projects, stageLabels } from "@/data/projects";
-import { getCollection, render } from "astro:content";
+import BuildLog from "@/components/BuildLog.astro";
 import { site } from "@/data/site";
 import { formatDate } from "@/utils/date";
 import { fitDescription } from "@/utils/seo";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -29,12 +30,6 @@ const jsonLd = JSON.stringify({
   url: new URL(`/projects/${project.slug}/`, siteUrl).toString(),
 });
 const galleryItems = project.gallery ?? [];
-const buildLog = (await getCollection("projectNotes"))
-  .filter((entry) => entry.data.project === project.slug && !entry.data.draft)
-  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
-const buildLogRendered = await Promise.all(
-  buildLog.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
-);
 const projectLinks = [
   { label: "Source code", url: project.repoUrl },
   { label: "Documentation", url: project.docsUrl },
@@ -46,7 +41,7 @@ const projectLinks = [
     <div class="container">
       <div class="detail__top">
         <div class="detail__text">
-          <p class="detail__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Project · {stageLabel}</p>
+          <Eyebrow class="detail__eyebrow" text={`Project · ${stageLabel}`} />
           <h1 class="detail__title">{project.name}<span class="dot" aria-hidden="true">.</span></h1>
           <p class="detail__desc">{project.summary}</p>
           <div class="detail__meta">
@@ -67,7 +62,7 @@ const projectLinks = [
         <>
           <hr class="section-line" />
           <section class="detail-look" id="look">
-            <p class="look__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>A closer look</p>
+            <Eyebrow class="look__eyebrow" text="A closer look" />
             <h2 class="look__title">Screens, from the real build.</h2>
             <Gallery items={galleryItems} cols={2} />
           </section>
@@ -77,7 +72,7 @@ const projectLinks = [
       <section class="detail-reason">
         <div class="reason__inner">
           <div class="reason__text">
-            <p class="reason__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>The reason behind it</p>
+            <Eyebrow class="reason__eyebrow" text="The reason behind it" />
             <h2 class="reason__title"><span>{project.reasonTitle[0]}</span><span>{project.reasonTitle[1]}</span></h2>
             {project.reasonBody.map((paragraph) => <p class="reason__para">{paragraph}</p>)}
           </div>
@@ -93,27 +88,7 @@ const projectLinks = [
           </div>
         </div>
       </section>
-      {buildLogRendered.length > 0 && (
-        <>
-          <hr class="section-line" />
-          <section class="detail-log" id="build-log">
-            <p class="log__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>From the inside</p>
-            <h2 class="log__title">Build log.</h2>
-            <div class="log__list">
-              {buildLogRendered.map(({ entry, Content }, index) => (
-                <details class="log__item" open={index === buildLogRendered.length - 1}>
-                  <summary class="log__summary">
-                    <time class="log__date" datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
-                    <span class="log__item-title">{entry.data.title}</span>
-                    <span class="log__chevron" aria-hidden="true"></span>
-                  </summary>
-                  <div class="log__body"><Content /></div>
-                </details>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
+      <BuildLog projectSlug={project.slug} />
     </div>
   </section>
 </BaseLayout>
@@ -157,26 +132,4 @@ const projectLinks = [
     .look__title { font-size: var(--h2-mobile); }
   }
 
-  .detail-log { max-width: 900px; }
-  .log__eyebrow { margin-bottom: 10px; }
-  .log__title { margin-bottom: 22px; font-size: var(--h2-desktop); letter-spacing: -0.03em; }
-  .log__list { border-bottom: 1px solid var(--border); }
-  .log__item { border-top: 1px solid var(--border); }
-  .log__summary { display: grid; grid-template-columns: 150px 1fr 18px; align-items: baseline; gap: 20px; padding: 17px 6px; cursor: pointer; list-style: none; transition: var(--motion); }
-  .log__summary::-webkit-details-marker { display: none; }
-  .log__summary:hover { background: color-mix(in srgb, var(--sage) 45%, transparent); }
-  .log__date { color: var(--accent-text); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .log__item-title { color: var(--ink); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-  .log__chevron { position: relative; width: 14px; height: 14px; align-self: center; }
-  .log__chevron::before, .log__chevron::after { position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: var(--muted); content: ""; transition: var(--motion); }
-  .log__chevron::after { transform: rotate(90deg); }
-  .log__item[open] .log__chevron::after { transform: rotate(0deg); }
-  .log__body { max-width: 72ch; padding: 2px 6px 22px 176px; color: var(--text); font-size: 15px; line-height: 1.65; }
-  .log__body :global(p) { margin: 0 0 12px 0; }
-  .log__body :global(code) { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 5px; border-radius: var(--radius-sharp); background: var(--surface-2); }
-  @media (max-width: 800px) {
-    .log__summary { grid-template-columns: 1fr 18px; gap: 4px 14px; padding: 15px 4px; }
-    .log__date { grid-column: 1 / -1; }
-    .log__body { padding: 2px 4px 18px; }
-  }
 </style>

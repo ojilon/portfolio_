@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const desc = "Irregular notes from Ojilong Yusuf on teaching practice, building WayerPC and WayDirect, and learning in public — biology, chemistry and software, one update at a time.";
 const allPosts = (await getCollection("blog")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -20,7 +21,7 @@ const postCount = allPosts.filter((p) => !p.data.draft).length;
   <section class="blog section">
     <div class="container">
       <div class="blog__head">
-        <p class="blog__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>The build &amp; the classroom</p>
+        <Eyebrow class="blog__eyebrow" text="The build &amp; the classroom" />
         <h1 class="blog__title">Blog.</h1>
         <p class="blog__sub">Field notes from teaching practice and from building software — WayerPC, WayDirect, revision notes and the small experiments between. Each post is dated; the newest lands at the top.</p>
       </div>

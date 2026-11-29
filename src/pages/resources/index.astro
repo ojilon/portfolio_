@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { formatDate } from "@/utils/date";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const desc = "Free downloads from Ojilong Yusuf — revision sheets, practical guides and tools for biology and chemistry learners, shared for ordinary classrooms.";
 const resources = (await getCollection("resources")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -10,7 +11,7 @@ const resources = (await getCollection("resources")).sort((a, b) => b.data.date.
   <section class="resources section">
     <div class="container">
       <div class="resources__head">
-        <p class="resources__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Made to be used</p>
+        <Eyebrow class="resources__eyebrow" text="Made to be used" />
         <h1 class="resources__title">Resources.</h1>
         <p class="resources__sub">Printable sheets, short guides and small tools — mostly for biology and chemistry revision. Take them, use them, share them.</p>
       </div>

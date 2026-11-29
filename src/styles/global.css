@@ -109,6 +109,21 @@ p { line-height: var(--leading-body); }
 .btn--outline { border-bottom-color: var(--border); }
 .btn--outline:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
+/* Prose — rendered markdown bodies (blog posts, revision notes, build logs). */
+.prose { font-size: var(--text-lg); line-height: var(--leading-body); color: var(--text); max-width: 68ch; }
+.prose p { margin: 0 0 16px 0; }
+.prose h2, .prose h3, .prose h4 { margin: 26px 0 10px; letter-spacing: -0.02em; }
+.prose ul, .prose ol { margin: 0 0 16px 18px; list-style: revert; }
+.prose li { margin-bottom: 6px; }
+.prose a { color: var(--primary); border-bottom: 1px solid var(--border-strong); }
+.prose a:hover { color: var(--accent-text); border-bottom-color: var(--accent); }
+.prose strong { color: var(--ink); }
+.prose code { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 5px; border-radius: var(--radius-sharp); background: var(--surface-2); }
+.prose pre { margin: 0 0 16px; padding: 14px 16px; overflow: auto; border: 1px solid var(--border-strong); border-radius: var(--radius-sharp); background: var(--surface-2); }
+.prose pre code { padding: 0; background: none; }
+.prose img { max-width: 100%; margin: 18px 0; border: 1px solid var(--border-strong); border-radius: var(--radius-sharp); }
+.prose blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 2px solid var(--border-strong); color: var(--muted); }
+
 /* Hairline frame for imagery: indication of an edge, not a box. */
 .frame {
   border: 1px solid var(--border);

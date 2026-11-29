@@ -5,6 +5,7 @@ import ProjectCard from "@/components/ProjectCard.astro";
 import { featuredProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { getCollection } from "astro:content";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const desc = "Ojilong Yusuf is a biology and chemistry teacher trainee at Kyambogo University in Uganda, building practical software tools for learning and everyday work.";
 const notes = await getCollection("notes");
@@ -36,7 +37,7 @@ const jsonLd = JSON.stringify({
     <div class="container">
       <div class="home-featured__head">
         <div>
-          <p class="home-featured__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>A few things taking shape</p>
+          <Eyebrow class="home-featured__eyebrow" text="A few things taking shape" />
           <h2 class="home-featured__title">Built to be useful.</h2>
           <p class="home-featured__sub">Practical tools, shaped by the small frictions people meet every day — WayerPC first among them.</p>
         </div>
@@ -61,7 +62,7 @@ const jsonLd = JSON.stringify({
   <section class="home-notes section">
     <div class="container home-notes__inner">
       <div class="home-notes__text">
-        <p class="home-notes__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Made for learning</p>
+        <Eyebrow class="home-notes__eyebrow" text="Made for learning" />
         <h2 class="home-notes__title">Notes to make a concept click.</h2>
         <p class="home-notes__desc">Short biology and chemistry explainers, one idea at a time.</p>
         <a href="/teaching#notes" class="home-notes__link">Browse revision notes <span aria-hidden="true">→</span></a>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const title = "Not found | Ojilong Yusuf";
 const desc = "This page does not exist on Ojilong Yusuf’s portfolio. Browse his biology and chemistry teaching resources, explore software projects or head back home.";
@@ -7,10 +8,7 @@ const desc = "This page does not exist on Ojilong Yusuf’s portfolio. Browse hi
 <BaseLayout title={title} description={desc} pathname={Astro.url.pathname} noindex ogImage="/og-default.png">
   <section class="not-found section">
     <div class="container">
-      <p class="not-found__eyebrow eyebrow">
-        <span class="accent-dot" aria-hidden="true"></span>
-        NOT FOUND
-      </p>
+      <Eyebrow class="not-found__eyebrow" text="NOT FOUND" />
       <h1 class="not-found__title">This page isn’t here.</h1>
       <p class="not-found__desc">
         It may have moved or never existed. Pick a place to go from here.

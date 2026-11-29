@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import NoteCard from "@/components/NoteCard.astro";
 import { getCollection } from "astro:content";
 import { formatDate } from "@/utils/date";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const rawNotes = await getCollection("notes");
 const notes = [...rawNotes].sort((a, b) => {
@@ -22,7 +23,7 @@ const subjects = ["All subjects", "Biology", "Chemistry"];
     <div class="container">
       <div class="teaching__head">
         <div>
-          <p class="teaching__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>TEACHING &amp; LEARNING</p>
+          <Eyebrow class="teaching__eyebrow" text="TEACHING &amp; LEARNING" />
           <h1 class="teaching__title">Science is better when it makes sense.</h1>
           <p class="teaching__sub">Revision resources, reflections from the teaching journey and a growing vision for technology that serves learning.</p>
         </div>
@@ -37,7 +38,7 @@ const subjects = ["All subjects", "Biology", "Chemistry"];
 
       <section id="notes" class="teaching__notes" data-notes-filter>
         <div class="notes__intro">
-          <p class="notes__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>EXPLORE A CONCEPT</p>
+          <Eyebrow class="notes__eyebrow" text="EXPLORE A CONCEPT" />
           <h2 class="notes__title">Revision notes</h2>
           <p class="notes__sub">Quick starting points for biology and chemistry topics. Choose a subject, then narrow by topic.</p>
         </div>
@@ -65,7 +66,7 @@ const subjects = ["All subjects", "Biology", "Chemistry"];
       <section id="blog" class="teaching__blog">
         <div class="blog-teaser__head">
           <div>
-            <p class="blog-teaser__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>From the blog</p>
+            <Eyebrow class="blog-teaser__eyebrow" text="From the blog" />
             <h2 class="blog-teaser__title">Teaching journey, in writing.</h2>
             <p class="blog-teaser__sub">Dated field notes from the classroom and from building WayerPC and WayDirect — the timeline lives on the blog.</p>
           </div>
@@ -91,7 +92,7 @@ const subjects = ["All subjects", "Biology", "Chemistry"];
 
       <hr class="section-line" />
       <section id="vision" class="teaching__vision">
-        <p class="vision__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>A POINT OF VIEW IN PROGRESS</p>
+        <Eyebrow class="vision__eyebrow" text="A POINT OF VIEW IN PROGRESS" />
         <h2 class="vision__title">Technology should meet learning where it is.</h2>
         <div class="vision__panel">
           <div class="vision__icon" aria-hidden="true">✳</div>
