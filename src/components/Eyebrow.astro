@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+  /** Extra (page-specific) class for local rhythm, e.g. margins. */
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+---
+<p class:list={[className, "eyebrow"]}><span class="accent-dot" aria-hidden="true"></span>{text}</p>

@@ -5,9 +5,11 @@ import StatusBadge from "@/components/StatusBadge.astro";
 import TagChip from "@/components/TagChip.astro";
 import Gallery from "@/components/Gallery.astro";
 import { projects, stageLabels } from "@/data/projects";
+import BuildLog from "@/components/BuildLog.astro";
 import { site } from "@/data/site";
 import { formatDate } from "@/utils/date";
 import { fitDescription } from "@/utils/seo";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -39,7 +41,7 @@ const projectLinks = [
     <div class="container">
       <div class="detail__top">
         <div class="detail__text">
-          <p class="detail__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Project · {stageLabel}</p>
+          <Eyebrow class="detail__eyebrow" text={`Project · ${stageLabel}`} />
           <h1 class="detail__title">{project.name}<span class="dot" aria-hidden="true">.</span></h1>
           <p class="detail__desc">{project.summary}</p>
           <div class="detail__meta">
@@ -60,7 +62,7 @@ const projectLinks = [
         <>
           <hr class="section-line" />
           <section class="detail-look" id="look">
-            <p class="look__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>A closer look</p>
+            <Eyebrow class="look__eyebrow" text="A closer look" />
             <h2 class="look__title">Screens, from the real build.</h2>
             <Gallery items={galleryItems} cols={2} />
           </section>
@@ -70,7 +72,7 @@ const projectLinks = [
       <section class="detail-reason">
         <div class="reason__inner">
           <div class="reason__text">
-            <p class="reason__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>The reason behind it</p>
+            <Eyebrow class="reason__eyebrow" text="The reason behind it" />
             <h2 class="reason__title"><span>{project.reasonTitle[0]}</span><span>{project.reasonTitle[1]}</span></h2>
             {project.reasonBody.map((paragraph) => <p class="reason__para">{paragraph}</p>)}
           </div>
@@ -86,6 +88,7 @@ const projectLinks = [
           </div>
         </div>
       </section>
+      <BuildLog projectSlug={project.slug} />
     </div>
   </section>
 </BaseLayout>
@@ -128,4 +131,5 @@ const projectLinks = [
     .project-detail .section-line { margin: 44px 0; }
     .look__title { font-size: var(--h2-mobile); }
   }
+
 </style>

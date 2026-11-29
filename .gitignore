@@ -6,3 +6,7 @@ dist
 .DS_Store
 .wrangler/
 SITE_PLAYBOOK.md
+
+# content inbox runtime
+inbox/done/
+inbox/foreign/

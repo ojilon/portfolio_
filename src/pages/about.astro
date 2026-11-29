@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { timeline } from "@/data/timeline";
+import Eyebrow from "@/components/Eyebrow.astro";
 const desc =
   "About Ojilong Yusuf — biology and chemistry teacher trainee at Kyambogo University, Uganda, learning to code and building tools for education.";
 const title = "About | Ojilong Yusuf";
@@ -9,7 +10,7 @@ const title = "About | Ojilong Yusuf";
   <section class="about section">
     <div class="container">
       <div class="about__head">
-        <p class="about__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>About</p>
+        <Eyebrow class="about__eyebrow" text="About" />
         <h1 class="about__title">From curious learner to teacher who builds.</h1>
       </div>
       <p class="about__intro">
@@ -19,7 +20,7 @@ const title = "About | Ojilong Yusuf";
       </p>
       <section class="about__journey">
         <div class="journey__head">
-          <p class="journey__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Journey</p>
+          <Eyebrow class="journey__eyebrow" text="Journey" />
           <h2 class="journey__title">The path so far.</h2>
         </div>
         <ul class="timeline">
@@ -30,7 +31,7 @@ const title = "About | Ojilong Yusuf";
       </section>
       <section class="about__care">
         <div class="care__head">
-          <p class="care__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>What I care about</p>
+          <Eyebrow class="care__eyebrow" text="What I care about" />
           <h2 class="care__title">Building with the learner in mind.</h2>
         </div>
         <div class="care__list">

@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import { projects, stageLegend } from "@/data/projects";
 import { formatDate } from "@/utils/date";
+import Eyebrow from "@/components/Eyebrow.astro";
 
 const desc = "Software with a practical purpose: WayerPC, its Android sister WayDirect, and other small tools built around the parts of work and learning that could be simpler — by Ojilong Yusuf in Uganda.";
 const updated = projects.reduce((latest, project) => project.updated > latest ? project.updated : latest, "");
@@ -12,7 +13,7 @@ const updated = projects.reduce((latest, project) => project.updated > latest ? 
     <div class="container">
       <div class="projects__header">
         <div>
-          <p class="projects__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>A growing toolkit</p>
+          <Eyebrow class="projects__eyebrow" text="A growing toolkit" />
           <h1 class="projects__title">Software with a practical purpose.</h1>
           <p class="projects__sub">Small tools, experiments and ideas — built around the parts of work and learning that could be simpler.</p>
         </div>

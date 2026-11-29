@@ -1,0 +1,77 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { formatDate } from "@/utils/date";
+import Eyebrow from "@/components/Eyebrow.astro";
+
+const desc = "Free downloads from Ojilong Yusuf — revision sheets, practical guides and tools for biology and chemistry learners, shared for ordinary classrooms.";
+const resources = (await getCollection("resources")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BaseLayout title="Resources | Ojilong Yusuf" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
+  <section class="resources section">
+    <div class="container">
+      <div class="resources__head">
+        <Eyebrow class="resources__eyebrow" text="Made to be used" />
+        <h1 class="resources__title">Resources.</h1>
+        <p class="resources__sub">Printable sheets, short guides and small tools — mostly for biology and chemistry revision. Take them, use them, share them.</p>
+      </div>
+
+      {resources.length === 0 ? (
+        <div class="resources__empty">
+          <p class="resources__empty-title">Nothing published here yet.</p>
+          <p class="resources__empty-body">Revision sheets and study guides are being prepared and will appear on this page as they are ready — each one dated, so you can see what changed.</p>
+        </div>
+      ) : (
+        <ul class="resources__list">
+          {resources.map((resource) => (
+            <li class="resource">
+              <a class="resource__row" href={resource.data.file} download>
+                <span class="resource__meta">
+                  <span class="resource__type">{resource.data.type}</span>
+                  {resource.data.size && <span class="resource__size">{resource.data.size}</span>}
+                  <time class="resource__date" datetime={resource.data.date.toISOString()}>{formatDate(resource.data.date)}</time>
+                </span>
+                <span class="resource__copy">
+                  <strong class="resource__title">{resource.data.title}</strong>
+                  <span class="resource__desc">{resource.data.description}</span>
+                </span>
+                <span class="resource__action" aria-hidden="true">Download <span class="resource__arrow">↓</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .resources.section { padding-top: 64px; }
+  .resources__head { margin-bottom: 38px; }
+  .resources__eyebrow { margin-bottom: 12px; }
+  .resources__title { margin-bottom: 12px; font-size: var(--page-title); line-height: 0.98; letter-spacing: -0.04em; }
+  .resources__sub { max-width: 620px; font-size: var(--text-lg); }
+  .resources__empty { max-width: 560px; padding: 34px 0 40px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .resources__empty-title { color: var(--ink); font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+  .resources__empty-body { color: var(--text); font-size: 14px; line-height: 1.6; }
+  .resources__list { border-bottom: 1px solid var(--border); }
+  .resource { border-top: 1px solid var(--border); }
+  .resource__row { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: clamp(16px, 3vw, 40px); align-items: center; padding: 20px 6px; color: inherit; background: transparent; transition: var(--motion); }
+  .resource__row:hover { color: inherit; background: color-mix(in srgb, var(--sage) 45%, transparent); }
+  .resource__meta { display: grid; gap: 4px; }
+  .resource__type { color: var(--primary); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .resource__size, .resource__date { color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .resource__copy { display: grid; gap: 4px; min-width: 0; }
+  .resource__title { color: var(--ink); font-size: 16px; letter-spacing: -0.01em; }
+  .resource__desc { color: var(--text); font-size: 13px; line-height: 1.5; }
+  .resource__action { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+  .resource__arrow { font-size: 15px; transition: var(--motion); }
+  .resource__row:hover .resource__arrow { transform: translateY(3px); }
+  @media (max-width: 760px) {
+    .resources.section { padding-top: 44px; }
+    .resources__title { font-size: var(--page-title-mobile); }
+    .resources__sub { font-size: 16px; }
+    .resource__row { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 17px 4px; }
+    .resource__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+  }
+</style>

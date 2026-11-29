@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Mole Concept — Revision Sheet</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 12mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #221F1A; --soft: #5E584C; --faint: #8A8375;
+    --accent: #B4632C; --line: #E3DFD3; --wash: #F7F5EF;
+  }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink); font-size: 9.3pt; line-height: 1.32; padding: 0;
+  }
+  .mono { font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2.2pt solid var(--ink); padding-bottom: 8pt; margin-bottom: 10pt; }
+  .kicker { font-family: "SFMono-Regular", ui-monospace, monospace; font-size: 6.6pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 4pt; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 27pt; letter-spacing: -0.02em; line-height: 1.02; font-weight: 700; }
+  h1 .dot { color: var(--accent); }
+  .sub { margin-top: 4pt; color: var(--soft); font-size: 8.8pt; max-width: 105mm; }
+  .badge { flex: 0 0 auto; text-align: right; font-family: "SFMono-Regular", ui-monospace, monospace; font-size: 6.4pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); line-height: 1.7; }
+  .badge strong { display: block; color: var(--ink); font-size: 7.4pt; }
+
+  h2 { font-family: "SFMono-Regular", ui-monospace, monospace; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); border-bottom: 0.7pt solid var(--line); padding-bottom: 3pt; margin: 11pt 0 6pt; }
+  h2 b { color: var(--accent); font-weight: 700; }
+
+  .relations { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7pt; }
+  .rel { border: 0.7pt solid var(--line); border-top: 2pt solid var(--ink); padding: 7pt 8pt 8pt; background: var(--wash); }
+  .rel .formula { font-family: "SFMono-Regular", ui-monospace, Menlo, monospace; font-size: 12.5pt; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 5pt; }
+  .rel p { font-size: 7.3pt; color: var(--soft); }
+  .rel p b { color: var(--ink); }
+
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12pt; }
+  .example { display: flex; gap: 7pt; padding: 5pt 0; border-bottom: 0.5pt dotted var(--line); }
+  .example:last-child { border-bottom: 0; }
+  .num { flex: 0 0 auto; width: 14pt; height: 14pt; border: 0.9pt solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-size: 7.2pt; font-weight: 700; }
+  .example p { font-size: 8.4pt; }
+  .example .work { color: var(--soft); font-size: 7.6pt; }
+  .example .ans { font-family: "SFMono-Regular", ui-monospace, Menlo, monospace; font-weight: 700; font-size: 8pt; }
+
+  ul.mis { list-style: none; }
+  ul.mis li { position: relative; padding-left: 13pt; margin-bottom: 5pt; font-size: 8.2pt; }
+  ul.mis li::before { content: "✗"; position: absolute; left: 0; top: -1pt; color: var(--accent); font-weight: 700; }
+  ul.mis li b { color: var(--ink); }
+
+  .selftest { border: 0.7pt solid var(--line); padding: 8pt 9pt; background: #fff; }
+  .selftest ol { margin-left: 12pt; }
+  .selftest li { font-size: 8.2pt; margin-bottom: 3pt; }
+  .answers { margin-top: 6pt; padding-top: 5pt; border-top: 0.5pt dashed var(--line); color: var(--soft); font-size: 7.2pt; }
+  .answers b { color: var(--ink); }
+
+  footer { margin-top: 11pt; border-top: 2.2pt solid var(--ink); padding-top: 6pt; display: flex; justify-content: space-between; gap: 12pt; font-family: "SFMono-Regular", ui-monospace, monospace; font-size: 6.2pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+  @media screen { body { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <p class="kicker">Chemistry · Revision sheet 01</p>
+    <h1>The mole<br>concept<span class="dot">.</span></h1>
+    <p class="sub">The mole connects what you can count — particles — with what you can weigh — grams. Every calculation in this topic runs through one question: <b>how many moles?</b></p>
+  </div>
+  <div class="badge"><strong>Ojilong Yusuf</strong>Teacher in the making<br>Biology · Chemistry<br>Kyambogo University</div>
+</header>
+
+<h2><b>01</b> &nbsp;The three relations that do the work</h2>
+<div class="relations">
+  <div class="rel"><div class="formula">n = m ÷ M</div><p><b>Amount vs mass.</b> m is mass in grams; M is molar mass in g mol⁻¹; n is the amount in mol. To go grams → moles, divide by M. To go moles → grams, multiply.</p></div>
+  <div class="rel"><div class="formula">N = n × N<sub>A</sub></div><p><b>Particles vs moles.</b> N<sub>A</sub> = 6.022 140 76 × 10²³ mol⁻¹ (exact). Multiply by n to count atoms, molecules or ions; divide to go back to moles.</p></div>
+  <div class="rel"><div class="formula">n = c × V</div><p><b>Solutions.</b> c is concentration in mol dm⁻³, V is volume in dm³ (cm³ ÷ 1000). For gases: V<sub>m</sub> = 22.4 dm³ mol⁻¹ at STP (0 °C, 1 atm); ≈ 24 dm³ mol⁻¹ at room temperature.</p></div>
+</div>
+
+<h2><b>02</b> &nbsp;What one mole actually is</h2>
+<p style="font-size:8.4pt">One mole is exactly <b>6.022 140 76 × 10²³</b> elementary entities — whatever you say it is: atoms, molecules, ions, electrons. The mass of one mole of a substance, in grams, equals its <b>molar mass M</b>, which you read off the periodic table (Ar → M). For a compound, add the Ar values of every atom: <span class="mono">M(H₂O) = 2(1) + 16 = 18 g mol⁻¹</span> · <span class="mono">M(CO₂) = 12 + 2(16) = 44 g mol⁻¹</span> · <span class="mono">M(CaCO₃) = 40 + 12 + 3(16) = 100 g mol⁻¹</span>.</p>
+
+<h2><b>03</b> &nbsp;Worked examples</h2>
+<div class="two">
+  <div>
+    <div class="example"><span class="num">1</span><p>How many moles of water in 4.5 g?<br><span class="work">n = m ÷ M = 4.5 ÷ 18</span><br><span class="ans">n = 0.25 mol</span></p></div>
+    <div class="example"><span class="num">2</span><p>Mass of 3 mol of NaCl? (M = 58.5)<br><span class="work">m = n × M = 3 × 58.5</span><br><span class="ans">m = 175.5 g</span></p></div>
+  </div>
+  <div>
+    <div class="example"><span class="num">3</span><p>Molecules in 0.2 mol of CO₂?<br><span class="work">N = n × N<sub>A</sub> = 0.2 × 6.022 × 10²³</span><br><span class="ans">N = 1.204 × 10²³ molecules</span></p></div>
+    <div class="example"><span class="num">4</span><p>Volume of 2 mol of gas at STP?<br><span class="work">V = n × 22.4</span><br><span class="ans">V = 44.8 dm³</span></p></div>
+    <div class="example"><span class="num">5</span><p>Concentration of 0.25 mol in 250 cm³?<br><span class="work">c = n ÷ V = 0.25 ÷ 0.25 dm³</span><br><span class="ans">c = 1 mol dm⁻³</span></p></div>
+  </div>
+</div>
+
+<h2><b>04</b> &nbsp;Where marks are lost (and how to keep yours)</h2>
+<ul class="mis">
+  <li><b>Grams straight to molecules.</b> Always pass through moles: grams → (÷ M) → moles → (× N<sub>A</sub>) → particles. Two conversions, every time.</li>
+  <li><b>Mass vs amount.</b> “Grams” and “moles” are not synonyms — 4.5 g of water and 18 g of water are 0.25 mol and 1 mol. Keep the unit attached to every number.</li>
+  <li><b>cm³ treated as dm³.</b> Divide cm³ by 1000 before using c = n ÷ V. 250 cm³ is 0.25 dm³, not 250 dm³.</li>
+  <li><b>STP data used for room conditions.</b> 22.4 dm³ mol⁻¹ only at 0 °C and 1 atm; at room temperature use ≈ 24 dm³ mol⁻¹ — read the question.</li>
+  <li><b>Atomic mass vs molar mass.</b> The number is the same — the unit is not. Ar is dimensionless (a ratio); M is measured in g mol⁻¹.</li>
+</ul>
+
+<h2><b>05</b> &nbsp;Quick self-test <span style="text-transform:none; letter-spacing:0; color:var(--faint)">(answers below)</span></h2>
+<div class="selftest">
+  <ol>
+    <li>How many moles are in 10 g of CaCO₃? (M = 100)</li>
+    <li>What mass is 0.5 mol of CO₂? (M = 44)</li>
+    <li>How many atoms are in 2 mol of iron? (Fe, atomic)</li>
+    <li>What volume does 0.5 mol of a gas occupy at STP?</li>
+  </ol>
+  <p class="answers"><b>Answers:</b> ① 0.1 mol &nbsp;·&nbsp; ② 22 g &nbsp;·&nbsp; ③ 1.204 × 10²⁴ atoms &nbsp;·&nbsp; ④ 11.2 dm³</p>
+</div>
+
+<footer>
+  <span>Ojilong Yusuf — free for your class, share freely</span>
+  <span>Chemistry · Mole concept</span>
+</footer>
+
+</body>
+</html>

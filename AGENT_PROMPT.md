@@ -254,3 +254,14 @@ In `BaseLayout.astro`, from props with sensible defaults:
 - [ ] No file over about 150 lines; no unused dependencies; no leftover `console.log`.
 - [x] No placeholder facts remain: the email is set and every project carries a readiness stage; nothing invented about the owner.
 - [ ] Lighthouse mobile estimates: performance, accessibility, best practices and SEO all 95 or higher.
+
+## Update log
+
+### 2026-11-29 (first resource + first blog draft, step 5)
+`/resources` is live with its first real download: "The mole concept — revision sheet" (source `src/assets/sheets/mole-concept-sheet.html`, rendered via headless Chromium print-to-PDF, routed to the site through the pipeline itself as a real end-to-end run). First blog post drafted ("Making an abstract idea visible", honest working-note; stays draft/"Coming soon" until the owner reviews at /blog/making-abstract-idea-visible/ then flips @draft: false or asks). WayerPC has no release link until a proper v0.3.0 release is cut; /blog is the "teaching journey" main section.
+
+### 2026-11-29 (architecture split, step 4)
+Shared `Eyebrow.astro` (replaces the hand-rolled eyebrow markup everywhere), shared `.prose` rules in global.css for rendered markdown (blog/notes/build logs), and `BuildLog.astro` extracted from the project detail page (self-fetching, renders nothing when empty). Pages stay thin; see `docs/architecture.md`. Net −50 lines with the same rendered output.
+
+### 2026-11-29 (content pipeline, step 3)
+`inbox/` + `pnpm ingest` now route plain markdown/text files into the site's collections via `@target`/`@to` directives (append/replace/replace-section), stamping `@date` as the visible updated/created date. Foreign blocks are quarantined to `inbox/foreign/` (git-ignored) with the reason prepended; invalid input aborts the run with zero writes. Blog is top-level `/blog` (renamed from `/teaching/journal`); `/teaching/journal/*` redirects. Build logs render on project pages (`src/content/project-notes/`); `/resources` serves downloads from `public/assets/downloads/` with listings in `src/content/resources/`. Full contract in `docs/content-pipeline.md`; the planned Go backend reads the same contract. Transitional CLI is `tools/ingest.mjs` (no dependencies).
