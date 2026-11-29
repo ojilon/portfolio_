@@ -68,34 +68,36 @@
 }
 
 .dark {
-  --bg: #101714;
-  --surface: #151F1B;
-  --surface-2: #1B2621;
-  --ink: #E8EFEA;
-  --text: #B0BFB7;
-  --muted: #86958C;
-  --primary: #5CC2AC;
-  --sage: #16231E;
-  --sage-strong: #1E332B;
-  --sand: #1C2722;
-  --lavender: #1F2930;
-  --accent: #E08A5F;
-  --accent-text: #E59A73;
-  --peach: #2C211A;
-  --border: #24332C;
-  --border-strong: #35483E;
-  --code-bg: #0D1512;
-  --code-text: #CFE3D8;
-  --status-released-text: #8FD6B4;
-  --status-progress-text: #FFC08A;
-  --status-early-text: #9DB8DE;
-  --status-idea-text: #93A297;
-  --subject-biology-bg: #1E332B;
-  --subject-biology-text: #A4E0C9;
-  --subject-chemistry-bg: #33241D;
-  --subject-chemistry-text: #FFC08A;
-  --shadow-frame: 0 1px 2px rgb(0 0 0 / 45%), 0 12px 32px -14px rgb(0 0 0 / 55%);
-  --gradient-page: radial-gradient(1100px 560px at 72% -180px, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%);
+  /* Warm stone: near-zero green cast; clay/apricot is the only emphasis, sage is whispered. */
+  --bg: #171614;
+  --surface: #1E1D1A;
+  --surface-2: #262521;
+  --ink: #EAE7DE;
+  --text: #B9B6AB;
+  --muted: #8A877C;
+  --primary: #D9D1BE;            /* parchment — calm interactive text */
+  --sage: #201F1B;               /* flat warm panel */
+  --sage-strong: #2A2924;
+  --sand: #211F1C;
+  --lavender: #1F1E24;
+  --accent: #C9895C;             /* desaturated clay */
+  --accent-text: #D09B72;
+  --peach: #2A211A;
+  --border: #282722;
+  --border-strong: #3C3A33;
+  --code-bg: #12110E;
+  --code-text: #D8CBB2;
+
+  --status-released-text: #93AE98;   /* muted sage, only for READY */
+  --status-progress-text: #D2AE6E;   /* muted amber, ACTIVE */
+  --status-early-text: #97A8C6;      /* muted slate, EARLY */
+  --status-idea-text: #8A877C;       /* stone, CONCEPT */
+  --subject-biology-bg: #232420;
+  --subject-biology-text: #B3BE9F;
+  --subject-chemistry-bg: #28211A;
+  --subject-chemistry-text: #D2B68C;
+  --shadow-frame: 0 1px 2px rgb(0 0 0 / 50%), 0 12px 32px -14px rgb(0 0 0 / 60%);
+  --gradient-page: radial-gradient(1100px 560px at 72% -180px, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
 }
 
 @media (max-width: 640px) {
