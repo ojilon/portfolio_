@@ -1,19 +1,20 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import TagChip from "@/components/TagChip.astro";
 import { getCollection, type CollectionEntry, render } from "astro:content";
 import { formatDate } from "@/utils/date";
 import { fitDescription } from "@/utils/seo";
 
 export async function getStaticPaths() {
-  const journal = await getCollection("journal");
-  return journal.map((entry) => ({
+  const posts = await getCollection("blog");
+  return posts.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
   }));
 }
 
 interface Props {
-  entry: CollectionEntry<"journal">;
+  entry: CollectionEntry<"blog">;
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
@@ -21,22 +22,22 @@ const data = entry.data;
 const draft = data.draft ?? true;
 const title = data.title;
 const pageTitle = `${title} | Ojilong Yusuf`;
-const desc = fitDescription(`${data.excerpt} Read this teaching practice journal entry by Ojilong Yusuf, a biology and chemistry teacher trainee in Uganda.`);
-const noindex = draft;
+const desc = fitDescription(`${data.excerpt} Read this blog post by Ojilong Yusuf, a biology and chemistry teacher trainee and software builder in Uganda.`);
+const updated = data.updated && data.updated.getTime() !== data.date.getTime() ? data.updated : undefined;
 ---
 <BaseLayout
   title={pageTitle}
   description={desc}
   pathname={Astro.url.pathname}
-  noindex={noindex}
+  noindex={draft}
 >
-  <section class="journal-detail section">
+  <section class="post section">
     <div class="container">
       <article class="entry">
         <header class="entry__head">
           <p class="entry__eyebrow eyebrow">
             <span class="accent-dot" aria-hidden="true"></span>
-            PRACTICE JOURNAL
+            Blog
           </p>
           <h1 class="entry__title">{title}</h1>
           <div class="entry__meta">
@@ -44,6 +45,10 @@ const noindex = draft;
               <span class="accent-dot" aria-hidden="true"></span>
               {formatDate(data.date)}
             </span>
+            {updated && (
+              <span class="entry__updated">Updated {formatDate(updated)}</span>
+            )}
+            {data.tags.map((tag) => <TagChip label={tag} />)}
             {draft && (
               <span class="entry__draft">
                 <span class="accent-dot" aria-hidden="true"></span>
@@ -56,35 +61,47 @@ const noindex = draft;
           <Content />
         </div>
       </article>
-      <a href="/teaching#journal" class="entry__back">← Browse journal</a>
+      <a href="/blog" class="entry__back">← All posts</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .entry__head { margin-bottom: 22px; }
+  .post { padding-top: 56px; }
+  .entry { max-width: 780px; }
+  .entry__head { margin-bottom: 26px; }
   .entry__eyebrow { margin: 0 0 12px 0; }
   .entry__title {
-    font-size: var(--h1-desktop);
-    line-height: 1.05;
-    margin: 0 0 12px 0;
-    letter-spacing: -0.01em;
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.02;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.035em;
   }
-  @media (max-width: 768px) { .entry__title { font-size: var(--h1-mobile); } }
   .entry__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 10px 14px;
     align-items: center;
-    margin: 0 0 14px 0;
   }
   .entry__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-text);
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent-text);
+  }
+  .entry__date .accent-dot { width: 6px; height: 6px; background: var(--accent); }
+  .entry__updated {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .entry__draft {
     display: inline-flex;
@@ -98,21 +115,30 @@ const noindex = draft;
     text-transform: uppercase;
   }
   .entry__draft .accent-dot { width: 6px; height: 6px; background: var(--accent); }
-  .entry__date .accent-dot { width: 6px; height: 6px; background: var(--accent); }
   .entry__body {
+    max-width: 68ch;
     font-size: var(--text-lg);
     line-height: var(--leading-body);
     color: var(--text);
   }
-  .entry__body p { margin: 0 0 16px 0; }
+  .entry__body :global(h2), .entry__body :global(h3) { margin: 26px 0 10px; letter-spacing: -0.02em; }
+  .entry__body :global(p) { margin: 0 0 16px 0; }
+  .entry__body :global(ul), .entry__body :global(ol) { margin: 0 0 16px 18px; list-style: revert; }
+  .entry__body :global(li) { margin-bottom: 6px; }
+  .entry__body :global(a) { color: var(--primary); border-bottom: 1px solid var(--border-strong); }
+  .entry__body :global(a:hover) { color: var(--accent-text); border-bottom-color: var(--accent); }
+  .entry__body :global(code) { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 5px; border-radius: var(--radius-sharp); background: var(--surface-2); }
+  .entry__body :global(img) { margin: 18px 0; border: 1px solid var(--border-strong); border-radius: var(--radius-sharp); }
   .entry__back {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 30px;
+    margin-top: 34px;
     font-weight: 700;
     color: var(--primary);
     font-size: 15px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-strong);
   }
-  .entry__back:hover { text-decoration: underline; }
+  .entry__back:hover { color: var(--accent-text); border-bottom-color: var(--accent); }
 </style>
