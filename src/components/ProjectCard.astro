@@ -1,44 +1,72 @@
 ---
-import ProjectPreview from "@/components/ProjectPreview.astro";
 import StatusBadge from "@/components/StatusBadge.astro";
-import TagChip from "@/components/TagChip.astro";
+import type { ProjectStage } from "@/data/projects";
 
 export interface Props {
   name: string;
-  status: "released" | "in-progress" | "idea";
+  stage: ProjectStage;
+  stageNote?: string;
   summary: string;
   tags: string[];
-  previewKind: "phone-pc" | "browser" | "terminal" | "code" | "shortcut";
   screenshot?: string;
   slug: string;
-  tone?: "sage" | "sand" | "lavender";
   headingLevel?: 2 | 3;
 }
-const { name, status, summary, tags, previewKind, screenshot, slug, tone, headingLevel = 3 } = Astro.props;
+const { name, stage, stageNote, summary, tags, screenshot, slug, headingLevel = 3 } = Astro.props;
 ---
-<a class="card" href={`/projects/${slug}`}>
-  <div class="card__preview">
-    <ProjectPreview previewKind={previewKind} screenshot={screenshot} alt={`Preview of ${name}`} tone={tone} />
-  </div>
-  <div class="card__body">
-    <div class="card__header">
-      {headingLevel === 2 ? <h2 class="card__name">{name}<span class="dot" aria-hidden="true">.</span></h2> : <h3 class="card__name">{name}<span class="dot" aria-hidden="true">.</span></h3>}
-      <StatusBadge status={status} />
-    </div>
-    <p class="card__summary">{summary}</p>
-    <div class="card__tags">{tags.map((tag) => <TagChip label={tag} />)}</div>
-  </div>
+<a class="row" href={`/projects/${slug}`}>
+  <span class="row__index" aria-hidden="true"></span>
+  <span class="row__body">
+    <span class="row__head">
+      {headingLevel === 2
+        ? <h2 class="row__name">{name}<span class="dot" aria-hidden="true">.</span></h2>
+        : <h3 class="row__name">{name}<span class="dot" aria-hidden="true">.</span></h3>}
+      <StatusBadge stage={stage} note={stageNote} />
+    </span>
+    <span class="row__summary">{summary}</span>
+    <span class="row__tags">{tags.join("  ·  ")}</span>
+  </span>
+  {screenshot && (
+    <span class="row__thumb" aria-hidden="true">
+      <img src={screenshot} alt="" width="416" height="260" loading="lazy" decoding="async" />
+    </span>
+  )}
+  <span class="row__arrow" aria-hidden="true">→</span>
 </a>
 
 <style>
-  .card { display: flex; min-width: 0; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); color: inherit; background: var(--surface); text-decoration: none; transition: var(--motion); }
-  .card:hover { border-color: var(--primary); color: inherit; box-shadow: var(--shadow-card); transform: translateY(-2px); }
-  .card__preview { width: 100%; aspect-ratio: 16 / 9; flex: 0 0 auto; overflow: hidden; }
-  .card__preview :global(.preview) { height: 100%; border: 0; border-radius: 0; }
-  .card__body { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: 16px 18px 18px; }
-  .card__header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .card__name { min-width: 0; color: var(--ink); font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-  .card__summary { flex: 1; color: var(--text); font-size: 14px; line-height: 1.5; }
-  .card__tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 3px; }
-  @media (max-width: 380px) { .card__body { padding: 14px; } .card__name { font-size: 17px; } }
+  /* Editorial list row: hairline above, generous type, no box. */
+  .row {
+    counter-increment: project-row;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto 28px;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    padding: clamp(20px, 2.6vw, 30px) clamp(8px, 1.4vw, 18px);
+    border-top: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+    transition: var(--motion);
+  }
+  .row:hover { background: color-mix(in srgb, var(--sage) 55%, transparent); color: inherit; }
+  .row__index { color: var(--muted); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; }
+  .row__index::before { content: counter(project-row, decimal-leading-zero); }
+  .row__body { display: grid; min-width: 0; gap: 9px; }
+  .row__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+  .row__name { color: var(--ink); font-size: clamp(21px, 2.5vw, 29px); line-height: 1.12; letter-spacing: -0.025em; overflow-wrap: anywhere; transition: var(--motion); }
+  .row:hover .row__name { color: var(--primary); }
+  .row__summary { max-width: 62ch; color: var(--text); font-size: 14px; line-height: 1.55; }
+  .row__tags { color: var(--muted); font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+  .row__thumb { display: block; width: clamp(140px, 17vw, 212px); }
+  .row__thumb img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top left; border: 1px solid var(--border-strong); border-radius: var(--radius-sharp); filter: saturate(0.88); transition: var(--motion); }
+  .row:hover .row__thumb img { filter: saturate(1); border-color: var(--primary); }
+  .row__arrow { color: var(--muted); font-size: 19px; text-align: right; transition: var(--motion); }
+  .row:hover .row__arrow { color: var(--accent-text); transform: translateX(5px); }
+
+  @media (max-width: 860px) {
+    .row { grid-template-columns: minmax(0, 1fr) 28px; gap: 12px; padding-inline: 4px; }
+    .row__index { display: none; }
+    .row__thumb { display: none; }
+  }
+  @media (max-width: 380px) { .row__name { font-size: 20px; } }
 </style>

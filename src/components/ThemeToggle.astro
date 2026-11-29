@@ -1,5 +1,5 @@
 <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-  <svg class="theme-toggle__icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+  <svg class="theme-toggle__icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
     <path d="M12 3a9 9 0 0 1 0 18V3Z" fill="currentColor" />
   </svg>
@@ -11,21 +11,23 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    padding: 8px 14px;
-    color: var(--text);
-    background: var(--surface);
-    font-family: var(--font-body);
-    font-size: 13px;
+    padding: 4px 0 6px;
+    border-radius: 0;
+    border-bottom: 1px solid transparent;
+    color: var(--muted);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     white-space: nowrap;
     transition: var(--motion);
   }
-  .theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
+  .theme-toggle:hover { color: var(--ink); border-bottom-color: var(--accent); }
   .theme-toggle__icon { flex: 0 0 auto; color: var(--accent); }
   @media (max-width: 760px) {
-    .theme-toggle { width: 40px; height: 40px; justify-content: center; padding: 0; }
+    .theme-toggle { width: 36px; height: 36px; justify-content: center; padding: 0; border-bottom: 0; }
     .theme-toggle__label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   }
 </style>

@@ -4,26 +4,19 @@ import { site } from "@/data/site";
 
 const desc = "Contact Ojilong Yusuf, a biology and chemistry teacher trainee and software builder in Uganda, about education technology, teaching resources or software projects.";
 const title = "Contact | Ojilong Yusuf";
-const hasEmail = !site.email.startsWith("TODO:");
 ---
 <BaseLayout title={title} description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
   <section class="contact section">
     <div class="container">
       <div class="contact__head">
-        <p class="contact__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>CONTACT</p>
+        <p class="contact__eyebrow eyebrow"><span class="accent-dot" aria-hidden="true"></span>Contact</p>
         <h1 class="contact__title">Let’s talk.</h1>
         <p class="contact__desc">I’m open to collaboration on education technology, teaching resources and software projects. Reach me by email, GitHub or X.</p>
       </div>
       <div class="contact__links">
-        {hasEmail ? (
-          <a href={`mailto:${site.email}`} class="contact__row">
-            <span class="contact__row-label">Email</span><span class="contact__row-value">{site.email}</span><span class="contact__row-arrow" aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <div class="contact__row contact__row--placeholder">
-            <span class="contact__row-label">Email</span><span class="contact__row-value">TODO: replace with an email address</span><span class="contact__row-arrow" aria-hidden="true">↗</span>
-          </div>
-        )}
+        <a href={`mailto:${site.email}`} class="contact__row">
+          <span class="contact__row-label">Email</span><span class="contact__row-value">{site.email}</span><span class="contact__row-arrow" aria-hidden="true">↗</span>
+        </a>
         <a href={site.social.github} class="contact__row" target="_blank" rel="noreferrer">
           <span class="contact__row-label">GitHub</span><span class="contact__row-value">github.com/ojilon</span><span class="contact__row-arrow" aria-hidden="true">↗</span>
         </a>
@@ -31,27 +24,29 @@ const hasEmail = !site.email.startsWith("TODO:");
           <span class="contact__row-label">X</span><span class="contact__row-value">@OJI_OJI_00</span><span class="contact__row-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
+      <p class="contact__note">The WayerPC and WayDirect source trees are public on GitHub — the fastest way to see what I’m building.</p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .contact__head { margin-bottom: 34px; }
+  .contact__head { margin-bottom: 36px; }
   .contact__eyebrow { margin-bottom: 12px; }
-  .contact__title { margin-bottom: 14px; font-size: var(--page-title); letter-spacing: -0.035em; }
+  .contact__title { margin-bottom: 14px; font-size: var(--page-title); letter-spacing: -0.04em; line-height: 0.98; }
   .contact__desc { max-width: 640px; font-size: var(--text-lg); }
-  .contact__links { display: grid; max-width: 850px; gap: 12px; }
-  .contact__row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 18px 22px; border: 1px solid var(--border); border-radius: var(--radius-card); color: inherit; background: var(--surface); }
-  a.contact__row:hover { border-color: var(--primary); color: inherit; box-shadow: var(--shadow-card); }
-  .contact__row-label { color: var(--muted); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-  .contact__row-value { min-width: 0; overflow-wrap: anywhere; color: var(--text); font-size: 15px; }
-  .contact__row--placeholder .contact__row-value { color: var(--accent-text); font-family: var(--font-mono); font-size: 12px; }
-  .contact__row-arrow { color: var(--accent); font-size: 17px; text-align: right; }
+  .contact__links { display: grid; max-width: 850px; border-bottom: 1px solid var(--border); }
+  .contact__row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 22px; align-items: center; gap: 16px; padding: 19px 6px; border-top: 1px solid var(--border); color: inherit; background: transparent; transition: var(--motion); }
+  .contact__row:hover { background: color-mix(in srgb, var(--sage) 50%, transparent); color: inherit; }
+  .contact__row-label { color: var(--muted); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .contact__row-value { min-width: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .contact__row-arrow { color: var(--muted); font-size: 17px; text-align: right; transition: var(--motion); }
+  .contact__row:hover .contact__row-arrow { color: var(--accent-text); transform: translate(2px, -2px); }
+  .contact__note { max-width: 850px; margin-top: 18px; color: var(--muted); font-size: 12px; }
   @media (max-width: 760px) {
     .contact__title { font-size: var(--page-title-mobile); }
     .contact__desc { font-size: 16px; }
-    .contact__row { grid-template-columns: 1fr auto; gap: 8px; padding: 16px; }
-    .contact__row-value { grid-column: 1; }
+    .contact__row { grid-template-columns: 1fr auto; gap: 6px; padding: 16px 4px; }
+    .contact__row-value { grid-column: 1; font-size: 14px; }
     .contact__row-arrow { grid-column: 2; grid-row: 1 / span 2; }
   }
 </style>

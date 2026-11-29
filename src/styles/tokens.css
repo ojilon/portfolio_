@@ -1,39 +1,42 @@
-/* Shared design tokens, tuned to the portfolio reference screens. */
+/* Shared design tokens — flat, warm, hairline-based. */
 :root {
-  --bg: #F6F7F2;
-  --surface: #FDFCF8;
-  --ink: #1B342C;
-  --text: #4A5B54;
-  --muted: #65746D;
+  --bg: #F7F6F1;
+  --surface: #FDFCF9;
+  --surface-2: #EDECE5;
+  --ink: #1C2B24;
+  --text: #46564E;
+  --muted: #6B7A71;
   --primary: #14524A;
-  --sage: #E6ECE7;
-  --sage-strong: #DCE8E3;
-  --sand: #EDE9DE;
-  --lavender: #E9EDF2;
-  --accent: #C76643;
+  --sage: #E9EBE1;
+  --sage-strong: #DFE4D7;
+  --sand: #ECE8DD;
+  --lavender: #E9EAEC;
+  --accent: #BC5832;
   --accent-text: #A64C2D;
-  --peach: #F6E6DC;
-  --border: #E3E6DE;
-  --code-bg: #1B342C;
+  --peach: #F2E2D3;
+  --border: #E1DFD3;
+  --border-strong: #C8C5B6;
+  --code-bg: #1C2B24;
   --code-text: #CFE3D8;
 
-  --status-released-bg: #E0EFE7;
   --status-released-text: #1F6B4F;
-  --status-progress-bg: #F8E6D9;
   --status-progress-text: #A5501F;
-  --status-idea-bg: #E8E9F5;
-  --status-idea-text: #5A5FA8;
-  --button-primary-text: #FFFFFF;
-  --subject-biology-bg: #E6ECE7;
+  --status-early-text: #3F5A80;
+  --status-idea-text: #6B7A71;
+  --subject-biology-bg: #E9EBE1;
   --subject-biology-text: #14524A;
-  --subject-chemistry-bg: #F6E6DC;
+  --subject-chemistry-bg: #F2E2D3;
   --subject-chemistry-text: #A5501F;
 
   --font-body: "Noto Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --radius-card: 20px;
-  --radius-panel: 28px;
-  --radius-pill: 9999px;
+
+  /* Almost-square corners everywhere; circles are reserved for dots and avatars. */
+  --radius-card: 4px;
+  --radius-panel: 6px;
+  --radius-pill: 2px;
+  --radius-sharp: 2px;
+
   --space-xs: 8px;
   --space-sm: 16px;
   --space-md: 24px;
@@ -53,39 +56,48 @@
   --page-title: 56px;
   --page-title-mobile: 40px;
   --leading-body: 1.6;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px -10px rgb(0 0 0 / 6%);
-  --motion: all 0.2s ease;
+
+  /* Flat system: shadow only for imagery resting on the page. */
+  --shadow-frame: 0 1px 2px rgb(28 43 36 / 6%), 0 10px 28px -14px rgb(28 43 36 / 18%);
+  --motion: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+
+  /* Page backdrop: a single soft warm gradient, nothing more. */
+  --gradient-page: radial-gradient(1100px 560px at 72% -180px, color-mix(in srgb, var(--primary) 9%, transparent), transparent 70%);
+  /* Dotted texture used inside illustration panels, à la wayerpc folder covers. */
+  --dot-grid: radial-gradient(color-mix(in srgb, var(--primary) 22%, transparent) 0.9px, transparent 1.05px);
 }
 
 .dark {
-  --bg: #0F1A17;
-  --surface: #16241F;
-  --ink: #E8F0EC;
-  --text: #B5C4BD;
-  --muted: #A1B0A8;
-  --primary: #5CC2AC;
-  --sage: #172A24;
-  --sage-strong: #1F3A32;
-  --sand: #1A2622;
-  --lavender: #202B35;
-  --accent: #E58A62;
-  --accent-text: #E58A62;
-  --peach: #33241D;
-  --border: #27382F;
-  --code-bg: #10201B;
-  --code-text: #CFE3D8;
-  --status-released-bg: #1F3A32;
-  --status-released-text: #9CDEC3;
-  --status-progress-bg: #392B20;
-  --status-progress-text: #FFC08A;
-  --status-idea-bg: #292A42;
-  --status-idea-text: #BCBFFF;
-  --button-primary-text: #0F1A17;
-  --subject-biology-bg: #1F3A32;
-  --subject-biology-text: #A4E0C9;
-  --subject-chemistry-bg: #392B20;
-  --subject-chemistry-text: #FFC08A;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -10px rgb(0 0 0 / 50%);
+  /* Warm stone: near-zero green cast; clay/apricot is the only emphasis, sage is whispered. */
+  --bg: #171614;
+  --surface: #1E1D1A;
+  --surface-2: #262521;
+  --ink: #EAE7DE;
+  --text: #B9B6AB;
+  --muted: #8A877C;
+  --primary: #D9D1BE;            /* parchment — calm interactive text */
+  --sage: #201F1B;               /* flat warm panel */
+  --sage-strong: #2A2924;
+  --sand: #211F1C;
+  --lavender: #1F1E24;
+  --accent: #C9895C;             /* desaturated clay */
+  --accent-text: #D09B72;
+  --peach: #2A211A;
+  --border: #282722;
+  --border-strong: #3C3A33;
+  --code-bg: #12110E;
+  --code-text: #D8CBB2;
+
+  --status-released-text: #93AE98;   /* muted sage, only for READY */
+  --status-progress-text: #D2AE6E;   /* muted amber, ACTIVE */
+  --status-early-text: #97A8C6;      /* muted slate, EARLY */
+  --status-idea-text: #8A877C;       /* stone, CONCEPT */
+  --subject-biology-bg: #232420;
+  --subject-biology-text: #B3BE9F;
+  --subject-chemistry-bg: #28211A;
+  --subject-chemistry-text: #D2B68C;
+  --shadow-frame: 0 1px 2px rgb(0 0 0 / 50%), 0 12px 32px -14px rgb(0 0 0 / 60%);
+  --gradient-page: radial-gradient(1100px 560px at 72% -180px, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
 }
 
 @media (max-width: 640px) {

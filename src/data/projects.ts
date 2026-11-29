@@ -1,17 +1,34 @@
-export type ProjectStatus = "released" | "in-progress" | "idea";
+export type ProjectStage = "ready" | "active" | "early" | "concept";
 export type PreviewKind = "phone-pc" | "browser" | "terminal" | "code" | "shortcut";
 export type PreviewTone = "sage" | "sand" | "lavender";
+
+export const stageLabels: Record<ProjectStage, string> = {
+  ready: "Ready",
+  active: "Active",
+  early: "Early",
+  concept: "Concept",
+};
+
+export const stageLegend: { stage: ProjectStage; label: string; hint: string }[] = [
+  { stage: "ready", label: "Ready", hint: "Installable, working software" },
+  { stage: "active", label: "Active", hint: "Under active development" },
+  { stage: "early", label: "Early", hint: "Usable, still rough" },
+  { stage: "concept", label: "Concept", hint: "Idea, not built yet" },
+];
+
+export type ProjectGalleryItem = { src: string; caption: string };
 
 export type Project = {
   slug: string;
   name: string;
   summary: string;
   tags: string[];
-  status: ProjectStatus;
+  stage: ProjectStage;
+  stageNote?: string;
   previewKind: PreviewKind;
   tone: PreviewTone;
   screenshot?: string;
-  gallery?: string[];
+  gallery?: ProjectGalleryItem[];
   releaseUrl?: string;
   docsUrl?: string;
   repoUrl: string;
@@ -23,28 +40,55 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "wayer",
-    name: "Wayer",
-    summary: "Move files between a phone and a PC without the cable dance.",
-    tags: ["Android", "Local network", "File transfer"],
-    status: "released", // TODO: verify
+    slug: "wayerpc",
+    name: "WayerPC",
+    summary: "The PC half of Wayer — a desktop app that moves files between an Android phone and a computer over a hotspot. No cable, no cloud.",
+    tags: ["Go", "Wails", "SQLite", "Local network"],
+    stage: "ready",
+    stageNote: "v0.3.0",
     previewKind: "phone-pc",
-    tone: "sage",
-    repoUrl: "https://github.com/ojilon/Wayer",
-    reasonTitle: ["A little less friction.", "A little more room to focus."],
+    tone: "sand",
+    screenshot: "/assets/WayerPC/console.png",
+    gallery: [
+      { src: "/assets/WayerPC/console.png", caption: "Console — server status, traffic and a filterable live log" },
+      { src: "/assets/WayerPC/file_library.png", caption: "File library — received, shared and the imported catalog, with previews" },
+      { src: "/assets/WayerPC/import_section.png", caption: "Import files — find storage by name and register it in place, never copied" },
+      { src: "/assets/WayerPC/settings.png", caption: "Settings — data folder, server address and build details" },
+    ],
+    docsUrl: "https://github.com/ojilon/WayerPC/blob/main/BUILD.md",
+    repoUrl: "https://github.com/ojilon/WayerPC",
+    reasonTitle: ["Ask for a file by name.", "The PC hands it over."],
     reasonBody: [
-      "Moving a document should not interrupt the work. Wayer is shaped around a small promise: make the phone-to-PC handoff feel obvious, fast and calm, even when the connection is local.",
-      "Move files between a phone and a PC without the cable dance. That is the practical question this project is here to explore.",
+      "WayerPC is the desktop half of Wayer: a pure-Go backend behind a frameless Wails + Vite UI, running a small TCP protocol on port 5000. Connect your phone to the same hotspot and ask for a file by name — the ask command streams a single clear hit, replies MATCHES when several names are close, and falls back to an exact-name search across shared and received folders. Everything the phone uploads lands in received/ and is cataloged so it can be found again later.",
+      "Everything stays local. A SQLite catalog (wayerpc.db) indexes imported paths — registered in place, never copied — and fresh uploads are sorted into images/, documents/ and presentations/ by extension. Previews are read-only and made on your machine: small thumbnails for JPEG, PNG and GIF, text excerpts for text and Office files, nothing embedded or executed. Identical content is deduplicated by a streaming SHA-256, the organizer never flattens personal folders, and the whole thing ships as a Windows installer with the data folder chosen at setup. It is the most complete project here — v0.3.0, under active development, and the tool I actually reach for.",
     ],
     featured: true,
-    updated: "2026-11-01",
+    updated: "2026-11-29",
+  },
+  {
+    slug: "waydirect",
+    name: "WayDirect",
+    summary: "The Android sister app to WayerPC — browse local storage and move files to and from the PC over the same hotspot.",
+    tags: ["Android", "Java + XML", "Odin", "Material 3"],
+    stage: "active",
+    stageNote: "v0.1.0",
+    previewKind: "phone-pc",
+    tone: "sage",
+    repoUrl: "https://github.com/ojilon/WayDirect",
+    reasonTitle: ["The phone half of Wayer.", "Same hotspot, both directions."],
+    reasonBody: [
+      "WayDirect is the Android companion to WayerPC. The UI is Material 3 in Java + XML — home, files, storage, transfer, cleaner and internals tabs — with an Odin native engine behind a thin JNI bridge; there is no C or C++ in the app module. It speaks the same hotspot protocol to the PC: browse and live-search local storage, create and rename files, and queue uploads and downloads while watching the network status from the Transfer tab.",
+      "Storage gives a category-by-category snapshot of the device; Cleaner hunts duplicates by size, then a partial hash, then a full hash verified byte-for-byte, plus large-file sweeps; Internals is a read-only look at the app's own index, cache, logs and manifest. The current branch is an Odin-first rewrite using the official Android bindings — arm64-v8a, API 29+ — built alongside WayerPC on the same evenings, and equally under active development.",
+    ],
+    featured: true,
+    updated: "2026-11-29",
   },
   {
     slug: "zlanpiko",
     name: "zlanpiko",
     summary: "An offline academic manager for the everyday work of studying.",
     tags: ["Offline-first", "Academic tools", "Student workflow"],
-    status: "in-progress",
+    stage: "active",
     previewKind: "browser",
     tone: "sand",
     repoUrl: "https://github.com/ojilon/zlanpiko",
@@ -61,7 +105,7 @@ export const projects: Project[] = [
     name: "Conductino",
     summary: "A browser concept tuned for focused, study-oriented browsing.",
     tags: ["Browser", "Study workflow", "Focus"],
-    status: "in-progress",
+    stage: "concept",
     previewKind: "browser",
     tone: "lavender",
     repoUrl: "https://github.com/ojilon/Conductino",
@@ -77,7 +121,7 @@ export const projects: Project[] = [
     name: "Android-Scaffold-Studio",
     summary: "Generate a clean Android project scaffold and get to the useful part sooner.",
     tags: ["Android", "Code generation", "Developer tools"],
-    status: "in-progress",
+    stage: "active",
     previewKind: "code",
     tone: "sage",
     repoUrl: "https://github.com/ojilon/Android-Scaffold-Studio",
@@ -93,7 +137,7 @@ export const projects: Project[] = [
     name: "releaseforge",
     summary: "A terminal workspace for building and shipping releases with confidence.",
     tags: ["Terminal", "Build tooling", "Release workflow"],
-    status: "released", // TODO: verify
+    stage: "early",
     previewKind: "terminal",
     tone: "sand",
     repoUrl: "https://github.com/ojilon/releaseforge",
@@ -102,7 +146,6 @@ export const projects: Project[] = [
       "releaseforge is a terminal workspace for building and shipping releases.",
       "Its focus is a more deliberate release workflow, presented in a place developers already use: the terminal.",
     ],
-    featured: true,
     updated: "2026-11-01",
   },
   {
@@ -110,7 +153,7 @@ export const projects: Project[] = [
     name: "perspecta_see",
     summary: "Visualize how browser code fits together while you explore a page.",
     tags: ["Browser", "Code visualization", "Learning tools"],
-    status: "in-progress",
+    stage: "early",
     previewKind: "shortcut",
     tone: "sage",
     repoUrl: "https://github.com/ojilon/perspecta_see",
