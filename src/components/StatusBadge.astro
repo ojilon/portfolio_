@@ -1,19 +1,25 @@
 ---
+import type { ProjectStage } from "@/data/projects";
+import { stageLabels } from "@/data/projects";
+
 export interface Props {
-  status: "released" | "in-progress" | "idea";
-  label?: string;
+  stage: ProjectStage;
+  note?: string;
 }
-const { status, label } = Astro.props;
-const statusLabel = label ?? (status === "in-progress" ? "In progress" : status === "released" ? "Released" : "Idea");
+const { stage, note } = Astro.props;
+const label = (stageLabels[stage] ?? stage).toUpperCase();
 ---
-<span class:list={["badge", `badge--${status}`]}>
-  <span class="badge__dot" aria-hidden="true"></span>{statusLabel}
+<span class:list={["stage", `stage--${stage}`]} title={note ? `${stageLabels[stage]} · ${note}` : stageLabels[stage]}>
+  <span class="stage__dot" aria-hidden="true"></span>{label}{note && <span class="stage__note">· {note}</span>}
 </span>
 
 <style>
-  .badge { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 4px 9px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
-  .badge--released { color: var(--status-released-text); background: var(--status-released-bg); }
-  .badge--in-progress { color: var(--status-progress-text); background: var(--status-progress-bg); }
-  .badge--idea { color: var(--status-idea-text); background: var(--status-idea-bg); }
-  .badge__dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
+  /* Plain mono marker — a dot and text, never a filled pill. */
+  .stage { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; color: var(--status-idea-text); font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap; }
+  .stage__dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
+  .stage__note { color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
+  .stage--ready { color: var(--status-released-text); }
+  .stage--active { color: var(--status-progress-text); }
+  .stage--early { color: var(--status-early-text); }
+  .stage--concept { color: var(--status-idea-text); }
 </style>

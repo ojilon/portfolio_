@@ -1,5 +1,7 @@
 # Build brief: Ojilong Yusuf's portfolio website
 
+> **Update, 2026-11-29:** the site has since been redesigned and its content corrected. Source of truth is now the code itself: `src/styles/tokens.css` (flat, hairline-based design: almost-square radii, thin underlines and vertical rules, no filled pill "buttons" or boxed "cards"), `src/data/projects.ts` (readiness `stage`: `ready` / `active` / `early` / `concept`; WayerPC is first and featured, with the real v0.3.0 context from its README and screenshots; WayDirect is the Android sister app), and `src/data/site.ts` (email set to ojilongyusuf@gmail.com). Where this brief disagrees with the code, the code wins.
+
 You are implementing a small, fast, static personal website. Read this whole file first.
 The reference screenshots are in `design/`. If you can see images, match them closely. If you cannot, everything you need is written below.
 
@@ -104,7 +106,7 @@ Shape: page container max-width 1200px with 40px side padding (20px mobile). Car
 **Header** (sticky not required): left, a 40px rounded green square with a sprout icon (inline SVG), next to "Ojilong Yusuf" (bold) and under it tiny mono caps "TEACHER IN THE MAKING". Centre nav: About, Teaching, Projects, Contact. The current page gets a `--sage-strong` pill with `--primary` text. Right: "Dark mode" pill button with a small half-filled circle icon (label becomes "Light mode" in dark theme).
 Mobile: first row is logo + a compact icon-only toggle. Second row is the four nav links in a single line, no hamburger menu.
 
-**Footer:** top border. Left: "**Ojilong Yusuf** · Biology & Chemistry teacher trainee" and under it "Made with care in Uganda · © 2026" (year computed at build). Right: links GitHub, "X · @OJI_OJI_00", Email, separated by thin vertical rules. Links: `https://github.com/ojilon`, `https://twitter.com/OJI_OJI_00`, email from `site.ts` (`TODO: replace` placeholder).
+**Footer:** top border. Left: "**Ojilong Yusuf** · Biology & Chemistry teacher trainee" and under it "Made with care in Uganda · © 2026" (year computed at build). Right: links GitHub, "X · @OJI_OJI_00", Email, separated by thin vertical rules. Links: `https://github.com/ojilon`, `https://twitter.com/OJI_OJI_00`, email from `site.ts` (`ojilongyusuf@gmail.com`).
 
 **Theme:** follow `prefers-color-scheme` by default, user choice saved in `localStorage` (wrap in try/catch). Apply the theme with a tiny inline script in `<head>` before paint to avoid a flash.
 
@@ -156,7 +158,7 @@ Mobile: first row is logo + a compact icon-only toggle. Second row is the four n
 ### About (`/about`), not in the screenshots; reuse the same style
 
 - Eyebrow `ABOUT`. H1 `From curious learner to teacher who builds.`
-- Short intro paragraph (placeholder text marked `TODO: replace`): studying biology and education at Kyambogo University (Soroti Learning Centre), teacher-trainee in Year 2, learning to code on his own and wanting to bridge technology and education in Uganda.
+- Short intro paragraph: studying biology and education at Kyambogo University (Soroti Learning Centre), teacher-trainee in Year 2, learning to code on his own and wanting to bridge technology and education in Uganda. (Final copy lives in `src/pages/about.astro`.)
 - **Journey timeline:** a vertical line with dots and cards. Seed items, each editable in `src/data/timeline.ts`:
   - `2021`, Joined GitHub and started building small tools.
   - `Along the way`, Went deeper into Go, C/C++, then Zig and Odin through small daily practice projects.
@@ -174,17 +176,18 @@ Short friendly message with links back to Home and Projects.
 
 ## 8. Content and data
 
-`src/data/projects.ts` exports a typed array. Fields: `slug`, `name`, `summary` (one line), `tags[]`, `status` (`"released" | "in-progress" | "idea"`), `previewKind`, `screenshot?`, `gallery?[]`, `releaseUrl?`, `docsUrl?`, `repoUrl`, `reasonTitle[]` (two lines), `reasonBody[]` (paragraphs), `featured?`, `updated` (ISO date).
+`src/data/projects.ts` exports a typed array. Fields: `slug`, `name`, `summary` (one line), `tags[]`, `stage` (`"ready" | "active" | "early" | "concept"`, optional `stageNote`), `previewKind`, `screenshot?`, `gallery?[]`, `releaseUrl?`, `docsUrl?`, `repoUrl`, `reasonTitle[]` (two lines), `reasonBody[]` (paragraphs), `featured?`, `updated` (ISO date).
 
 Seed projects (GitHub org/user is `ojilon`; set `repoUrl` as `https://github.com/ojilon/<Repo>`):
 
 | slug | Name | Summary | Tags | Status | previewKind | Repo |
 |---|---|---|---|---|---|---|
-| wayer | Wayer | Move files between a phone and a PC without the cable dance. | Android, Local network, File transfer | released (TODO verify) | phone-pc | Wayer |
+| wayerpc | WayerPC | The PC half of Wayer — files between an Android phone and a computer over a hotspot, no cable, no cloud. | Go, Wails, SQLite, Local network | ready · v0.3.0 | phone-pc | WayerPC |
+| waydirect | WayDirect | The Android sister app to WayerPC — browse local storage, move files to and from the PC over the same hotspot. | Android, Java + XML, Odin, Material 3 | active · v0.1.0 | phone-pc | WayDirect |
 | zlanpiko | zlanpiko | An offline academic manager for the everyday work of studying. | Offline-first, Academic tools, Student workflow | in-progress | browser | zlanpiko |
 | conductino | Conductino | A browser concept tuned for focused, study-oriented browsing. | Browser, Study workflow, Focus | in-progress | browser | Conductino |
 | android-scaffold-studio | Android-Scaffold-Studio | Generate a clean Android project scaffold and get to the useful part sooner. | Android, Code generation, Developer tools | in-progress | code | Android-Scaffold-Studio |
-| releaseforge | releaseforge | A terminal workspace for building and shipping releases with confidence. | Terminal, Build tooling, Release workflow | released (TODO verify) | terminal | releaseforge |
+| releaseforge | releaseforge | A terminal workspace for building and shipping releases with confidence. | Terminal, Build tooling, Release workflow | early | terminal | releaseforge |
 | perspecta-see | perspecta_see | Visualize how browser code fits together while you explore a page. | Browser, Code visualization, Learning tools | in-progress | shortcut | perspecta_see |
 
 Note: the concept screenshots label Conductino and perspecta_see as "Idea". They both already exist as repositories, so use "in-progress". The owner can change any status in this one file.
@@ -249,5 +252,5 @@ In `BaseLayout.astro`, from props with sensible defaults:
 - [ ] With JavaScript disabled, all pages and all notes are still visible and every link works.
 - [ ] Missing `public/assets/profile.jpg` shows the placeholder avatar, not a broken image.
 - [ ] No file over about 150 lines; no unused dependencies; no leftover `console.log`.
-- [ ] Every placeholder fact is marked `TODO: replace`; nothing invented about the owner.
+- [x] No placeholder facts remain: the email is set and every project carries a readiness stage; nothing invented about the owner.
 - [ ] Lighthouse mobile estimates: performance, accessibility, best practices and SEO all 95 or higher.

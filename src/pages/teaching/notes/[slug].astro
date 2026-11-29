@@ -63,7 +63,7 @@ const jsonLd = draft
           {draft && (
             <p class="note__draft-banner">
               <span class="accent-dot" aria-hidden="true"></span>
-              This note is coming soon.
+              Coming soon
             </p>
           )}
         </header>
@@ -94,14 +94,18 @@ const jsonLd = draft
     margin: 0 0 14px 0;
   }
   .note__updated {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-left: auto;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
+  .note__updated .accent-dot { width: 6px; height: 6px; border-radius: 0; background: var(--accent); }
   .note__draft-banner {
     font-family: var(--font-mono);
     font-size: 11px;

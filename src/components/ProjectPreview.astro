@@ -11,17 +11,16 @@ export interface Props {
 const { previewKind, screenshot, width = 400, height = 225, alt = "Concept preview", tone, loading = "lazy" } = Astro.props;
 const previewTone = tone ?? (previewKind === "browser" || previewKind === "terminal" ? "sand" : "sage");
 ---
-<div class:list={["preview", `preview--${previewTone}`]} style={`--preview-h: ${height}px;`} role={screenshot ? undefined : "img"} aria-label={screenshot ? undefined : `${alt}, concept placeholder`}>
+<div class:list={["preview", `preview--${previewTone}`]} style={`--preview-h: ${height}px;`} role={screenshot ? undefined : "img"} aria-label={screenshot ? undefined : `${alt}, concept illustration`}>
   {screenshot ? (
     <img src={screenshot} alt={alt} width={width} height={height} loading={loading} class="preview__img" />
   ) : (
     <>
-      <span class="preview__arc" aria-hidden="true"></span>
-      <span class="preview__caption" aria-hidden="true">CONCEPT PREVIEW · SCREENSHOT PLACEHOLDER</span>
+      <span class="preview__caption" aria-hidden="true">CONCEPT</span>
       {previewKind === "phone-pc" && (
         <div class="preview__devices" aria-hidden="true">
           <div class="pp-phone"><span class="pp-speaker"></span><span class="pp-phone-line"></span><span class="pp-phone-line short"></span><span class="pp-phone-line"></span></div>
-          <span class="pp-transfer">↔</span>
+          <span class="pp-transfer">→</span>
           <div class="pp-window"><div class="pp-titlebar"><i></i><i></i><i></i></div><div class="pp-window-content"><span></span><div><i></i><i></i><i></i></div></div></div>
         </div>
       )}
@@ -46,52 +45,52 @@ const previewTone = tone ?? (previewKind === "browser" || previewKind === "termi
 </div>
 
 <style>
-  .preview { position: relative; display: grid; width: 100%; height: var(--preview-h); overflow: hidden; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--preview-bg); }
-  .preview--sage { --preview-bg: var(--sage); }
-  .preview--sand { --preview-bg: var(--sand); }
-  .preview--lavender { --preview-bg: var(--lavender); }
-  .preview::after { position: absolute; top: -128px; right: -104px; width: 250px; height: 250px; border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent); border-radius: 50%; box-shadow: 0 0 0 24px color-mix(in srgb, var(--primary) 4%, transparent); content: ""; pointer-events: none; }
-  .preview__img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
-  .preview__caption { position: absolute; z-index: 2; top: 12px; left: 14px; color: var(--muted); font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; }
+  .preview { position: relative; display: grid; width: 100%; height: var(--preview-h); overflow: hidden; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-panel); }
+  .preview--sage { background: linear-gradient(155deg, var(--sage) 0%, color-mix(in srgb, var(--sage) 55%, var(--surface)) 100%); }
+  .preview--sand { background: linear-gradient(155deg, var(--sand) 0%, color-mix(in srgb, var(--sand) 55%, var(--surface)) 100%); }
+  .preview--lavender { background: linear-gradient(155deg, var(--lavender) 0%, color-mix(in srgb, var(--lavender) 55%, var(--surface)) 100%); }
+  .preview::before { position: absolute; inset: 0; background-image: var(--dot-grid); background-size: 15px 15px; opacity: 0.5; content: ""; pointer-events: none; }
+  .preview__img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .preview__caption { position: absolute; z-index: 2; top: 12px; left: 14px; color: var(--muted); font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.18em; }
   .preview__devices, .browser-window, .editor-window, .terminal-panel { position: relative; z-index: 1; }
   .preview__devices { display: flex; width: 58%; height: 63%; align-items: center; justify-content: space-between; }
-  .pp-phone { display: flex; width: 20%; height: 100%; flex-direction: column; align-items: center; gap: 7%; padding: 8% 5%; border: 2px solid #31594F; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); }
-  .pp-speaker { width: 35%; height: 3px; border-radius: 5px; background: var(--border); }
-  .pp-phone-line { width: 78%; height: 7%; border-radius: 5px; background: var(--sage-strong); }
+  .pp-phone { display: flex; width: 20%; height: 100%; flex-direction: column; align-items: center; gap: 7%; padding: 8% 5%; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface); }
+  .pp-speaker { width: 35%; height: 3px; border-radius: 2px; background: var(--border-strong); }
+  .pp-phone-line { width: 78%; height: 7%; border-radius: 2px; background: var(--sage-strong); }
   .pp-phone-line.short { width: 52%; background: var(--peach); }
-  .pp-transfer { color: var(--primary); font-size: 18px; font-weight: 700; }
-  .pp-window { width: 44%; height: 90%; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-card); }
+  .pp-transfer { color: var(--accent-text); font-size: 20px; font-weight: 700; }
+  .pp-window { width: 44%; height: 90%; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface); }
   .pp-titlebar, .browser-titlebar, .editor-titlebar { display: flex; height: 15%; align-items: center; gap: 5px; padding-inline: 8px; border-bottom: 1px solid var(--border); }
   .pp-titlebar i, .browser-titlebar i, .editor-titlebar i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
   .pp-titlebar i:nth-child(2), .browser-titlebar i:nth-child(2), .editor-titlebar i:nth-child(2) { background: #9ABBA9; }
   .pp-titlebar i:nth-child(3), .browser-titlebar i:nth-child(3), .editor-titlebar i:nth-child(3) { background: #C4D6C9; }
   .pp-window-content { display: flex; height: 75%; gap: 8%; padding: 8%; }
-  .pp-window-content > span { width: 22%; border-radius: 4px; background: var(--sage-strong); }
+  .pp-window-content > span { width: 22%; border-radius: 2px; background: var(--sage-strong); }
   .pp-window-content > div { display: flex; flex: 1; flex-direction: column; gap: 8%; }
-  .pp-window-content i { width: 100%; height: 16%; border-radius: 4px; background: var(--sage); }
-  .browser-window { width: 76%; height: 66%; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); }
+  .pp-window-content i { width: 100%; height: 16%; border-radius: 2px; background: var(--sage); }
+  .browser-window { width: 76%; height: 66%; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface); }
   .browser-titlebar { height: 14%; }
-  .browser-titlebar span { width: 28%; height: 4px; margin-left: 6px; border-radius: 5px; background: var(--border); }
+  .browser-titlebar span { width: 28%; height: 4px; margin-left: 6px; border-radius: 2px; background: var(--border-strong); }
   .browser-content { display: flex; height: 86%; }
   .browser-content aside { display: flex; width: 22%; flex-direction: column; gap: 10%; padding: 5%; border-right: 1px solid var(--border); background: var(--sage); }
-  .browser-content aside i { height: 8%; border-radius: 4px; background: var(--sage-strong); }
+  .browser-content aside i { height: 8%; border-radius: 2px; background: var(--sage-strong); }
   .browser-main { display: flex; flex: 1; flex-direction: column; gap: 8%; padding: 5%; }
-  .browser-main > i { height: 7%; border-radius: 5px; background: var(--border); }
+  .browser-main > i { height: 7%; border-radius: 2px; background: var(--border-strong); }
   .browser-main > i.wide { width: 42%; }
   .browser-main > i.mid { width: 66%; }
   .browser-main > i.short { width: 52%; }
   .browser-main > div { display: flex; height: 34%; gap: 5%; }
-  .browser-main > div i { flex: 1; border: 1px solid var(--border); border-radius: 6px; background: var(--sage); }
-  .terminal-panel { display: flex; width: 78%; min-height: 62%; flex-direction: column; justify-content: center; gap: 4px; padding: 16px 20px; border: 1px solid rgb(207 227 216 / 12%); border-radius: 10px; color: var(--code-text); background: var(--code-bg); box-shadow: var(--shadow-card); font-family: var(--font-mono); font-size: clamp(8px, 1vw, 12px); line-height: 1.7; white-space: nowrap; }
-  .editor-window { width: 78%; height: 66%; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-card); }
+  .browser-main > div i { flex: 1; border: 1px solid var(--border); border-radius: 2px; background: var(--sage); }
+  .terminal-panel { display: flex; width: 78%; min-height: 62%; flex-direction: column; justify-content: center; gap: 4px; padding: 16px 20px; border: 1px solid color-mix(in srgb, var(--code-text) 14%, transparent); border-radius: var(--radius-card); color: var(--code-text); background: var(--code-bg); font-family: var(--font-mono); font-size: clamp(8px, 1vw, 12px); line-height: 1.7; white-space: nowrap; }
+  .editor-window { position: relative; width: 78%; height: 66%; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface); }
   .editor-titlebar { height: 14%; }
   .editor-lines { display: flex; width: 68%; height: 70%; flex-direction: column; justify-content: center; gap: 9%; padding-left: 6%; }
-  .editor-lines i { width: 100%; height: 7%; border-radius: 4px; background: #A9C7B8; }
-  .editor-lines i:nth-child(2) { width: 78%; background: var(--border); }
+  .editor-lines i { width: 100%; height: 7%; border-radius: 2px; background: #A9C7B8; }
+  .editor-lines i:nth-child(2) { width: 78%; background: var(--border-strong); }
   .editor-lines i:nth-child(3) { width: 62%; background: #E8B394; }
   .editor-lines i:nth-child(4) { width: 84%; }
   .editor-lines i:nth-child(5) { width: 56%; background: #E8B394; }
-  .editor-tile { position: absolute; right: 5%; bottom: 8%; display: grid; width: 16%; height: 52%; place-items: center; border-radius: 8px; color: var(--button-primary-text); background: var(--primary); font-family: var(--font-mono); font-size: clamp(14px, 2vw, 22px); font-weight: 700; }
+  .editor-tile { position: absolute; right: 5%; bottom: 8%; display: grid; width: 16%; height: 52%; place-items: center; border-radius: var(--radius-sharp); color: var(--code-text); background: var(--primary); font-family: var(--font-mono); font-size: clamp(14px, 2vw, 22px); font-weight: 700; }
   .editor-tile.is-shortcut { color: var(--ink); background: var(--sage-strong); }
   @media (max-width: 640px) { .preview { height: 200px; } .preview__caption { font-size: 8px; } }
 </style>

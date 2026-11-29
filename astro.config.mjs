@@ -40,6 +40,7 @@ export default defineConfig({
     }),
   ],
   output: "static",
+  server: { allowedHosts: [".e2b.app"] },
   vite: {
     server: { allowedHosts: [".e2b.app"] },
     resolve: { alias: { "@": path.resolve(projectRoot, "src") } },

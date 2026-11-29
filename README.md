@@ -55,7 +55,7 @@ src/
 ## Add a project
 
 1. Add an object to `src/data/projects.ts` using the `Project` type.
-2. Set its `slug`, summary, tags, status, preview kind, repository URL, reason copy and ISO `updated` date. Use `featured: true` to show it on Home. Add screenshot/gallery paths or release/documentation URLs only when they exist.
+2. Set its `slug`, summary, tags, readiness `stage` (`ready` / `active` / `early` / `concept`, optional `stageNote`), preview kind, repository URL, reason copy and ISO `updated` date. Use `featured: true` to show it on Home. Add screenshot/gallery paths or release/documentation URLs only when they exist — projects without screenshots render a concept illustration, and links that don’t exist are hidden rather than stubbed.
 3. Run `pnpm build`; Astro generates `/projects/<slug>/` and its detail page.
 
 ## Add a revision note
@@ -85,6 +85,6 @@ Create `src/content/journal/<slug>.md` with `title`, `date`, `excerpt`, and `dra
 
 Run `pnpm build` and publish `dist/` to any static host. Set the `SITE_URL` environment variable for canonical URLs, Open Graph links, and the sitemap; the development fallback is `https://example.com`.
 
-## Placeholders
+## Content status
 
-The owner’s profile photo is not included. Add `public/assets/profile.jpg`; until then the Home hero renders a simple “OY” silhouette placeholder rather than a broken image. Replace the email placeholder in `src/data/site.ts` before launch. Project status comments marked `TODO: verify` should also be checked by the owner.
+The owner’s profile photo lives at `public/assets/profile.jpg`. The contact email is set in `src/data/site.ts`. Project readiness is tracked with the `stage` field in `src/data/projects.ts`: WayerPC (`ready`, v0.3.0, first in every list) and WayDirect (`active`, v0.1.0) are the most developed; the rest are marked `early` or `concept` honestly. Journal entries in `src/content/journal/` are stubs marked `draft: true` (“coming soon”) until written.
