@@ -254,3 +254,8 @@ In `BaseLayout.astro`, from props with sensible defaults:
 - [ ] No file over about 150 lines; no unused dependencies; no leftover `console.log`.
 - [x] No placeholder facts remain: the email is set and every project carries a readiness stage; nothing invented about the owner.
 - [ ] Lighthouse mobile estimates: performance, accessibility, best practices and SEO all 95 or higher.
+
+## Update log
+
+### 2026-11-29 (content pipeline, step 3)
+`inbox/` + `pnpm ingest` now route plain markdown/text files into the site's collections via `@target`/`@to` directives (append/replace/replace-section), stamping `@date` as the visible updated/created date. Foreign blocks are quarantined to `inbox/foreign/` (git-ignored) with the reason prepended; invalid input aborts the run with zero writes. Blog is top-level `/blog` (renamed from `/teaching/journal`); `/teaching/journal/*` redirects. Build logs render on project pages (`src/content/project-notes/`); `/resources` serves downloads from `public/assets/downloads/` with listings in `src/content/resources/`. Full contract in `docs/content-pipeline.md`; the planned Go backend reads the same contract. Transitional CLI is `tools/ingest.mjs` (no dependencies).
