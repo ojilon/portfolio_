@@ -257,6 +257,9 @@ In `BaseLayout.astro`, from props with sensible defaults:
 
 ## Update log
 
+### 2026-11-29 (first resource + first blog draft, step 5)
+`/resources` is live with its first real download: "The mole concept — revision sheet" (source `src/assets/sheets/mole-concept-sheet.html`, rendered via headless Chromium print-to-PDF, routed to the site through the pipeline itself as a real end-to-end run). First blog post drafted ("Making an abstract idea visible", honest working-note; stays draft/"Coming soon" until the owner reviews at /blog/making-abstract-idea-visible/ then flips @draft: false or asks). WayerPC has no release link until a proper v0.3.0 release is cut; /blog is the "teaching journey" main section.
+
 ### 2026-11-29 (architecture split, step 4)
 Shared `Eyebrow.astro` (replaces the hand-rolled eyebrow markup everywhere), shared `.prose` rules in global.css for rendered markdown (blog/notes/build logs), and `BuildLog.astro` extracted from the project detail page (self-fetching, renders nothing when empty). Pages stay thin; see `docs/architecture.md`. Net −50 lines with the same rendered output.
 
