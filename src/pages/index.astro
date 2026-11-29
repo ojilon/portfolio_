@@ -5,27 +5,39 @@ import ProjectCard from "@/components/ProjectCard.astro";
 import { featuredProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { getCollection } from "astro:content";
+import { absUrl, siteBase } from "@/utils/site";
 import Eyebrow from "@/components/Eyebrow.astro";
 
-const desc = "Ojilong Yusuf is a biology and chemistry teacher trainee at Kyambogo University in Uganda, building practical software tools for learning and everyday work.";
+const desc = "Ojilong Yusuf is a biology and chemistry teacher trainee at Kyambogo University in Uganda, building practical software tools for education, learning and everyday work.";
 const notes = await getCollection("notes");
 const teaserOrder = ["cell-structure-function", "acids-bases-indicators", "transport-plants", "mole-concept"];
 const selectedNotes = teaserOrder.map((id) => notes.find((note) => note.id === id)).filter((note): note is (typeof notes)[number] => Boolean(note));
 const homeNotes = [...selectedNotes, ...notes.filter((note) => !teaserOrder.includes(note.id))].slice(0, 4);
-const siteUrl = process.env.SITE_URL ?? "https://example.com";
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: new URL("/", siteUrl).toString(),
-  jobTitle: "Biology and Chemistry teacher trainee",
-  affiliation: { "@type": "CollegeOrUniversity", name: "Kyambogo University" },
-  address: { "@type": "PostalAddress", addressCountry: "UG" },
-  sameAs: [site.social.github, site.social.x],
+  "@graph": [
+    {
+      "@type": "Person",
+      name: site.name,
+      url: absUrl("/"),
+      jobTitle: "Biology and Chemistry teacher trainee",
+      description: "Biology and chemistry teacher trainee at Kyambogo University, Uganda — building practical software for learning.",
+      affiliation: { "@type": "CollegeOrUniversity", name: "Kyambogo University" },
+      address: { "@type": "PostalAddress", addressCountry: "UG" },
+      sameAs: [site.social.github, site.social.x],
+    },
+    {
+      "@type": "WebSite",
+      name: "Ojilong Yusuf",
+      url: siteBase,
+      inLanguage: "en-UG",
+      description: "Biology and chemistry revision notes, teaching-practice writing and practical software built in Uganda.",
+    },
+  ],
 });
 ---
 <BaseLayout
-  title="Ojilong Yusuf | Biology & Chemistry Teacher Trainee and Software Builder, Uganda"
+  title="Ojilong Yusuf | Biology & Chemistry Teacher Trainee in Uganda"
   description={desc}
   pathname={Astro.url.pathname}
   ogImage="/og-default.png"

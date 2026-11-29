@@ -4,10 +4,10 @@ import { getCollection } from "astro:content";
 import { formatDate } from "@/utils/date";
 import Eyebrow from "@/components/Eyebrow.astro";
 
-const desc = "Free downloads from Ojilong Yusuf — revision sheets, practical guides and tools for biology and chemistry learners, shared for ordinary classrooms.";
+const desc = "Free, printable biology and chemistry revision sheets, study guides and small tools from Ojilong Yusuf, a teacher trainee in Uganda — take them, use them, share them.";
 const resources = (await getCollection("resources")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<BaseLayout title="Resources | Ojilong Yusuf" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
+<BaseLayout title="Free revision resources · Biology & chemistry | Ojilong Yusuf" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
   <section class="resources section">
     <div class="container">
       <div class="resources__head">

@@ -7,6 +7,7 @@ import "@/styles/global.css";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import { fitDescription } from "@/utils/seo";
+import { absUrl } from "@/utils/site";
 
 interface Props {
   title: string;
@@ -15,11 +16,15 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   jsonLd?: string;
+  ogType?: "website" | "article";
+  /** ISO date for og:type=article + JSON-LD datePublished. */
+  publishedTime?: Date;
+  /** ISO date for JSON-LD dateModified. Defaults to publishedTime. */
+  modifiedTime?: Date;
 }
-const { title, description, pathname, ogImage = "/og-default.png", noindex = false, jsonLd } = Astro.props;
-const siteUrl = process.env.SITE_URL ?? "https://example.com";
-const canonical = new URL(pathname, siteUrl).toString();
-const socialImage = new URL(ogImage, siteUrl).toString();
+const { title, description, pathname, ogImage = "/og-default.png", noindex = false, jsonLd, ogType = "website", publishedTime, modifiedTime } = Astro.props;
+const canonical = absUrl(pathname);
+const socialImage = absUrl(ogImage);
 const metaDescription = fitDescription(description);
 ---
 <!DOCTYPE html>
@@ -33,12 +38,18 @@ const metaDescription = fitDescription(description);
     <link rel="canonical" href={canonical} />
     <link rel="preload" href={notoSansLatin} as="font" type="font/woff2" crossorigin />
     {noindex && <meta name="robots" content="noindex" />}
+    <meta name="keywords" content="Ojilong Yusuf, biology, chemistry, revision notes, biology revision, chemistry revision, teacher trainee, Kyambogo University, education technology, technology in education, Uganda, science education, WayerPC" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:site_name" content="Ojilong Yusuf" />
+    <meta property="og:locale" content="en_UG" />
+    {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {ogType === "article" && publishedTime && <meta property="article:modified_time" content={(modifiedTime ?? publishedTime).toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@OJI_OJI_00" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={socialImage} />

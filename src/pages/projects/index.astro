@@ -8,7 +8,7 @@ import Eyebrow from "@/components/Eyebrow.astro";
 const desc = "Software with a practical purpose: WayerPC, its Android sister WayDirect, and other small tools built around the parts of work and learning that could be simpler — by Ojilong Yusuf in Uganda.";
 const updated = projects.reduce((latest, project) => project.updated > latest ? project.updated : latest, "");
 ---
-<BaseLayout title="Projects | Ojilong Yusuf" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
+<BaseLayout title="Projects | Ojilong Yusuf — practical software for learning & work" description={desc} pathname={Astro.url.pathname} ogImage="/og-default.png">
   <section class="projects-page section">
     <div class="container">
       <div class="projects__header">

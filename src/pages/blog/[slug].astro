@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import TagChip from "@/components/TagChip.astro";
 import { getCollection, type CollectionEntry, render } from "astro:content";
 import { formatDate } from "@/utils/date";
+import { absUrl } from "@/utils/site";
 import { fitDescription } from "@/utils/seo";
 import Eyebrow from "@/components/Eyebrow.astro";
 
@@ -25,12 +26,30 @@ const title = data.title;
 const pageTitle = `${title} | Ojilong Yusuf`;
 const desc = fitDescription(`${data.excerpt} Read this blog post by Ojilong Yusuf, a biology and chemistry teacher trainee and software builder in Uganda.`);
 const updated = data.updated && data.updated.getTime() !== data.date.getTime() ? data.updated : undefined;
+const lastTouched = updated ?? data.date;
+const jsonLd = draft
+  ? undefined
+  : JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description: data.excerpt,
+      inLanguage: "en-UG",
+      datePublished: data.date.toISOString(),
+      dateModified: lastTouched.toISOString(),
+      author: { "@type": "Person", name: "Ojilong Yusuf", url: absUrl("/") },
+      url: absUrl(`/blog/${entry.id}`),
+    });
 ---
 <BaseLayout
   title={pageTitle}
   description={desc}
   pathname={Astro.url.pathname}
   noindex={draft}
+  ogType="article"
+  publishedTime={data.date}
+  modifiedTime={lastTouched}
+  jsonLd={jsonLd}
 >
   <section class="post section">
     <div class="container">
