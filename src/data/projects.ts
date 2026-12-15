@@ -118,19 +118,55 @@ export const projects: Project[] = [
   },
   {
     slug: "android-scaffold-studio",
-    name: "Android-Scaffold-Studio",
-    summary: "Generate a clean Android project scaffold and get to the useful part sooner.",
-    tags: ["Android", "Code generation", "Developer tools"],
+    name: "Android Scaffold Studio",
+    summary:
+      "Odin CLI that turns a JSON app model into a validated Android project — Java/XML, Odin JNI, or NativeActivity — with a width-aware terminal report and a line-oriented shell.",
+    tags: ["Odin", "Android", "CLI", "Codegen", "JNI"],
     stage: "active",
-    previewKind: "code",
+    stageNote: "Phase 0 · v0.1.0",
+    previewKind: "terminal",
     tone: "sage",
-    repoUrl: "https://github.com/ojilon/Android-Scaffold-Studio",
-    reasonTitle: ["Less setup, more building.", "Start from a clean scaffold."],
-    reasonBody: [
-      "Android-Scaffold-Studio focuses on generating a clean starting point for an Android project.",
-      "The aim is to make the repetitive setup step smaller, so a developer can get to the useful part sooner.",
+    screenshot: "/assets/Android-Scaffold-Studio/generate-report.png",
+    gallery: [
+      {
+        src: "/assets/Android-Scaffold-Studio/generate-report.png",
+        caption: "Generate report — staged validate → codegen → write plan",
+      },
+      {
+        src: "/assets/Android-Scaffold-Studio/shell-opened.png",
+        caption: "Interactive shell — line-oriented workspace on a TTY",
+      },
+      {
+        src: "/assets/Android-Scaffold-Studio/validate-success.png",
+        caption: "Validate success — plain/color stage report",
+      },
+      {
+        src: "/assets/Android-Scaffold-Studio/build-install-run.png",
+        caption: "Build → install → run on a physical device",
+      },
+      {
+        src: "/assets/Android-Scaffold-Studio/tipcalc-device.png",
+        caption: "Tip Calculator (java_xml) on device",
+      },
+      {
+        src: "/assets/Android-Scaffold-Studio/filehasher-device.png",
+        caption: "File Hasher (java_xml_odin_jni) on device",
+      },
+      {
+        src: "/assets/Android-Scaffold-Studio/sketchpad-device.png",
+        caption: "Sketch Pad (odin_native_activity) on device",
+      },
     ],
-    updated: "2026-11-01",
+    docsUrl:
+      "https://github.com/ojilon/Android-Scaffold-Studio/blob/main/docs/15-cli-interface.md",
+    repoUrl: "https://github.com/ojilon/Android-Scaffold-Studio",
+    reasonTitle: ["Describe the app in JSON.", "Get a scaffold that builds."],
+    reasonBody: [
+      "Android Scaffold Studio is an Odin-first CLI: one versioned JSON model is validated against Android rules, then expanded into templates for Java/XML, Odin JNI, or NativeActivity. Generated structure is refreshed; user-owned files (Activities, native logic, project config) are preserved. Phase 0 closed with a real terminal layer — width-aware reports, plain mode for CI, and a line-oriented shell — plus device checks on all three runtimes.",
+      "The point is a trustworthy loop: validate, generate, build, install, and read logs without drowning in ad-hoc printf noise. CI runs Odin tests and plain-mode smoke checks without an Android SDK. Device evidence so far is one phone (API 29, arm64); that limit is documented in the repo STATUS notes rather than oversold here.",
+    ],
+    featured: true, // optional — set true if you want it on the home page
+    updated: "2026-12-15",
   },
   {
     slug: "releaseforge",
